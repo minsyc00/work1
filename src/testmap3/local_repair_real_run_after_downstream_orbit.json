@@ -1,0 +1,34 @@
+{
+  "repaired_flag": false,
+  "repair_summary": {
+    "repair_mode": "joint",
+    "repair_edge_index": 1,
+    "repair_target_indices": [
+      0,
+      1,
+      2
+    ],
+    "repair_attempt_counts": {
+      "single_side": 3,
+      "joint": 1,
+      "sweep": 0
+    },
+    "single_side_repair_success": null,
+    "joint_repair_used": true
+  },
+  "selected_pattern_ids": [
+    7,
+    0,
+    0
+  ],
+  "repaired_pattern_ids": [
+    7,
+    18,
+    18
+  ],
+  "repaired_variants": [
+    "flip_first",
+    "base",
+    "base"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "cell23_pattern": 18,
+      "cell31_pattern": 0,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    },
+    {
+      "cell23_pattern": 18,
+      "cell31_pattern": 20,
+      "feasible": true,
+      "edge_geom": 40.185044144488835,
+      "edge_cost": 58.60000000000029
+    },
+    {
+      "cell23_pattern": 18,
+      "cell31_pattern": 18,
+      "feasible": true,
+      "edge_geom": 29.9277799545708,
+      "edge_cost": 55.900000000000254
+    },
+    {
+      "cell23_pattern": 18,
+      "cell31_pattern": 2,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    },
+    {
+      "cell23_pattern": 0,
+      "cell31_pattern": 0,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    },
+    {
+      "cell23_pattern": 0,
+      "cell31_pattern": 20,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    },
+    {
+      "cell23_pattern": 0,
+      "cell31_pattern": 18,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    },
+    {
+      "cell23_pattern": 0,
+      "cell31_pattern": 2,
+      "feasible": false,
+      "edge_geom": Infinity,
+      "edge_cost": Infinity
+    }
+  ]
+}

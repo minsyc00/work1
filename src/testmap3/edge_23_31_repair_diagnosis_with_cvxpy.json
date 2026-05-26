@@ -1,0 +1,549 @@
+{
+  "elapsed_s": 1036.2922286987305,
+  "exception": {
+    "type": "RuntimeError",
+    "message": "Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 1020, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 1005, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 2094, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 340, in optimize_partition_paths_mvp\n    solution = _assemble_tour_dp(\n               ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 1071, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 1005, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 2094, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 100, in <module>\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\metrics.py\", line 243, in run_and_measure_one_case\n    plans = optimize_partition_paths_mvp(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\CodexSandboxOffline\\.codex\\.sandbox\\cwd\\9334a0aad20fd0a0\\paper1\\paper2_mvp_planner.py\", line 352, in optimize_partition_paths_mvp\n    raise RuntimeError(\nRuntimeError: Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.\n"
+  },
+  "repair_calls": [
+    {
+      "failed_edge_index": 1,
+      "target_indices": [
+        0,
+        1
+      ],
+      "transfer_eval_mode": "strict"
+    }
+  ],
+  "subset_records": [
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "direct_dubins",
+          "guide_source": "direct_dubins",
+          "solver_status": "direct_fast_path",
+          "geom_length_m": 16.932988093511668,
+          "validation_feasible": true,
+          "completion_time_s": 32.9000000000002,
+          "terminal_position_error_m": 0.4687100898839228,
+          "terminal_heading_error_rad": 0.00824973526627737
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 49,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "direct_dubins",
+          "guide_source": "direct_dubins",
+          "solver_status": "direct_fast_path",
+          "geom_length_m": 15.046241341548571,
+          "validation_feasible": true,
+          "completion_time_s": 28.700000000000138,
+          "terminal_position_error_m": 0.49924775816350203,
+          "terminal_heading_error_rad": 0.010827530360002058
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 33,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "cbf_mpc_guided",
+          "guide_source": "se2_hybrid",
+          "solver_status": "guide_passthrough:infeasible",
+          "geom_length_m": 14.0,
+          "validation_feasible": true,
+          "completion_time_s": 24.800000000000082,
+          "terminal_position_error_m": 0.49520722019732233,
+          "terminal_heading_error_rad": 0.0
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 32,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "cbf_mpc_guided",
+          "guide_source": "se2_hybrid",
+          "solver_status": "guide_passthrough:infeasible",
+          "geom_length_m": 16.0,
+          "validation_feasible": true,
+          "completion_time_s": 28.600000000000136,
+          "terminal_position_error_m": 0.48645057191234997,
+          "terminal_heading_error_rad": 0.0
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "direct_dubins",
+          "guide_source": "direct_dubins",
+          "solver_status": "direct_fast_path",
+          "geom_length_m": 16.932988093511668,
+          "validation_feasible": true,
+          "completion_time_s": 32.9000000000002,
+          "terminal_position_error_m": 0.4687100898839228,
+          "terminal_heading_error_rad": 0.00824973526627737
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 49,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "direct_dubins",
+          "guide_source": "direct_dubins",
+          "solver_status": "direct_fast_path",
+          "geom_length_m": 15.046241341548571,
+          "validation_feasible": true,
+          "completion_time_s": 28.700000000000138,
+          "terminal_position_error_m": 0.49924775816350203,
+          "terminal_heading_error_rad": 0.010827530360002058
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 33,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "cbf_mpc_guided",
+          "guide_source": "se2_hybrid",
+          "solver_status": "guide_passthrough:infeasible",
+          "geom_length_m": 14.0,
+          "validation_feasible": true,
+          "completion_time_s": 24.800000000000082,
+          "terminal_position_error_m": 0.49520722019732233,
+          "terminal_heading_error_rad": 0.0
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 32,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": true,
+          "source": "cbf_mpc_guided",
+          "guide_source": "se2_hybrid",
+          "solver_status": "guide_passthrough:infeasible",
+          "geom_length_m": 16.0,
+          "validation_feasible": true,
+          "completion_time_s": 28.600000000000136,
+          "terminal_position_error_m": 0.48645057191234997,
+          "terminal_heading_error_rad": 0.0
+        },
+        "23->31": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {
+        "18->23": {
+          "feasible": false,
+          "source": "infeasible",
+          "guide_source": "none",
+          "solver_status": "infeasible",
+          "geom_length_m": Infinity,
+          "validation_feasible": false,
+          "completion_time_s": Infinity,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      },
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        0,
+        1
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 49,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 33,
+        "variant_kind": "flip_first"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 32,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    },
+    {
+      "edge_indices": [
+        1,
+        2
+      ],
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "edge_results": {},
+      "subset_result": {
+        "feasible": false,
+        "edge_geom": Infinity,
+        "edge_cost": Infinity
+      }
+    }
+  ]
+}

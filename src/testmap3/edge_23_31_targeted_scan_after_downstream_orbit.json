@@ -1,0 +1,3602 @@
+{
+  "records": [
+    {
+      "cell23_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "final_selection": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "completion_time_s": Infinity,
+        "terminal_position_error_m": Infinity,
+        "terminal_heading_error_rad": Infinity,
+        "orbit_used": false,
+        "orbit_direction": "none",
+        "orbit_sweep_rad": 0.0
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "se2_astar_bezier"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 6.482846857937742,
+              "terminal_heading_error_rad": 2.6982646190591897
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 5.669029193036806,
+              "terminal_heading_error_rad": 1.9955904726454285
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.981278619101964,
+              "terminal_heading_error_rad": 1.6504293724612111
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.025659547644654,
+              "terminal_heading_error_rad": 2.784936990383665
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.643078776699724,
+              "terminal_heading_error_rad": 2.1157949027928336
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 13.491655885270154,
+              "terminal_heading_error_rad": 1.636566358699329
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.837551103039583,
+              "terminal_heading_error_rad": 2.905204833566863
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.769798288899238,
+              "terminal_heading_error_rad": 2.1994672636839017
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.684976332248276,
+              "terminal_heading_error_rad": 2.5187774981258615
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 9.969084369221738,
+              "terminal_heading_error_rad": 2.063729325055526
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.0221830199808344,
+              "terminal_heading_error_rad": 2.104247337935867
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.623255658168903,
+              "terminal_heading_error_rad": 1.6228851499010908
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.608361836898626,
+              "terminal_heading_error_rad": 2.084842110393968
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.8599147358751973,
+              "terminal_heading_error_rad": 2.0212795232984746
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.349560384990351,
+              "terminal_heading_error_rad": 1.8626338729661223
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 12.39596387439317,
+              "terminal_heading_error_rad": 1.6634511762782243
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.332773272823348,
+              "terminal_heading_error_rad": 1.8057118578632387
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.3118366926103953,
+              "terminal_heading_error_rad": 1.8234835127191653
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.091263276861815,
+              "terminal_heading_error_rad": 1.5707872351636638
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.0211633435614185,
+              "terminal_heading_error_rad": 1.9452583668559242
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.483875707515802,
+              "terminal_heading_error_rad": 2.309255815927603
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.3644015316552776,
+              "terminal_heading_error_rad": 1.7610975079122024
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.821047599935715,
+              "terminal_heading_error_rad": 1.6523974277706728
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 20,
+        "variant_kind": "flip_first"
+      },
+      "final_selection": {
+        "feasible": true,
+        "source": "cbf_mpc_guided",
+        "guide_source": "orbit_se2_hybrid",
+        "solver_status": "guide_passthrough:infeasible",
+        "geom_length_m": 18.97184070889241,
+        "completion_time_s": 18.699999999999996,
+        "terminal_position_error_m": 0.18463509844323336,
+        "terminal_heading_error_rad": 0.20483345793622298,
+        "orbit_used": true,
+        "orbit_direction": "ccw",
+        "orbit_sweep_rad": 0.5235987755982988
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            75.0,
+            60.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 6.506986358287959,
+              "terminal_heading_error_rad": 1.4085954317675498
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.692357865053343,
+              "terminal_heading_error_rad": 1.0678793772696027
+            },
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.18463509844323336,
+              "terminal_heading_error_rad": 0.20483345793622298
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "cbf_mpc_guided",
+            "guide_source": "orbit_se2_hybrid",
+            "solver_status": "guide_passthrough:infeasible",
+            "orbit_used": true,
+            "orbit_direction": "ccw",
+            "orbit_sweep_rad": 0.5235987755982988,
+            "terminal_position_error_m": 0.18463509844323336,
+            "terminal_heading_error_rad": 0.20483345793622298
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "final_selection": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 8.714576518974376,
+        "completion_time_s": 15.99999999999996,
+        "terminal_position_error_m": 0.4976018495216574,
+        "terminal_heading_error_rad": 0.06358122396822452,
+        "orbit_used": false,
+        "orbit_direction": "none",
+        "orbit_sweep_rad": 0.0
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.1162836960700733,
+              "terminal_heading_error_rad": 0.7747509132790227
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 3.3561072700939243,
+              "terminal_heading_error_rad": 0.9677514374784355
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            75.0,
+            63.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.151373337859486,
+              "terminal_heading_error_rad": 1.4795279150378464
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.9497841273583074,
+              "terminal_heading_error_rad": 0.6672793529595573
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 4.064245764289716,
+              "terminal_heading_error_rad": 1.4239304691005295
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            75.0,
+            64.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.2515517540228522,
+              "terminal_heading_error_rad": 0.5844135620791842
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.180360908974647,
+              "terminal_heading_error_rad": 0.6201296475081688
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.151373337859486,
+              "terminal_heading_error_rad": 1.4795279150378464
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.949784127358285,
+              "terminal_heading_error_rad": 0.6672793529595564
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 4.064245764289716,
+              "terminal_heading_error_rad": 1.4239304691005295
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.251551754022525,
+              "terminal_heading_error_rad": 0.5844135620791713
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.1803609089746643,
+              "terminal_heading_error_rad": 0.6201296475081612
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            75.0,
+            63.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.2515517540225134,
+              "terminal_heading_error_rad": 0.5844135620791708
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.1803609089746785,
+              "terminal_heading_error_rad": 0.6201296475081608
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            75.0,
+            64.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "direct_dubins",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4976018495216574,
+              "terminal_heading_error_rad": 0.06358122396822452
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.5642538042586724,
+              "terminal_heading_error_rad": 0.5174700095371882
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": 0.4976018495216574,
+            "terminal_heading_error_rad": 0.06358122396822452
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            75.0,
+            63.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "direct_dubins",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4976018495216574,
+              "terminal_heading_error_rad": 0.06358122396822452
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.5642538042586143,
+              "terminal_heading_error_rad": 0.517470009537194
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": 0.4976018495216574,
+            "terminal_heading_error_rad": 0.06358122396822452
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            75.0,
+            64.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "direct_dubins",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4958750496528893,
+              "terminal_heading_error_rad": 0.034125597609589775
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.127553249010602,
+              "terminal_heading_error_rad": 0.4621146436428223
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": 0.4958750496528893,
+            "terminal_heading_error_rad": 0.034125597609589775
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 2,
+        "variant_kind": "flip_last"
+      },
+      "final_selection": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "completion_time_s": Infinity,
+        "terminal_position_error_m": Infinity,
+        "terminal_heading_error_rad": Infinity,
+        "orbit_used": false,
+        "orbit_direction": "none",
+        "orbit_sweep_rad": 0.0
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "se2_astar_bezier"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 6.482846857937742,
+              "terminal_heading_error_rad": 2.6982646190591897
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 5.669029193036806,
+              "terminal_heading_error_rad": 1.9955904726454285
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.981278619101964,
+              "terminal_heading_error_rad": 1.6504293724612111
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.025659547644654,
+              "terminal_heading_error_rad": 2.784936990383665
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.643078776699724,
+              "terminal_heading_error_rad": 2.1157949027928336
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 13.491655885270154,
+              "terminal_heading_error_rad": 1.636566358699329
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.837551103039583,
+              "terminal_heading_error_rad": 2.905204833566863
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.769798288899238,
+              "terminal_heading_error_rad": 2.1994672636839017
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.684976332248276,
+              "terminal_heading_error_rad": 2.5187774981258615
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 9.969084369221738,
+              "terminal_heading_error_rad": 2.063729325055526
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.0221830199808344,
+              "terminal_heading_error_rad": 2.104247337935867
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.623255658168903,
+              "terminal_heading_error_rad": 1.6228851499010908
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 7.608361836898626,
+              "terminal_heading_error_rad": 2.084842110393968
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.8599147358751973,
+              "terminal_heading_error_rad": 2.0212795232984746
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.349560384990351,
+              "terminal_heading_error_rad": 1.8626338729661223
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 12.39596387439317,
+              "terminal_heading_error_rad": 1.6634511762782243
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.332773272823348,
+              "terminal_heading_error_rad": 1.8057118578632387
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.3118366926103953,
+              "terminal_heading_error_rad": 1.8234835127191653
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_hybrid",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.091263276861815,
+              "terminal_heading_error_rad": 1.5707872351636638
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.0211633435614185,
+              "terminal_heading_error_rad": 1.9452583668559242
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 11.483875707515802,
+              "terminal_heading_error_rad": 2.309255815927603
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 2.3644015316552776,
+              "terminal_heading_error_rad": 1.7610975079122024
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 10.821047599935715,
+              "terminal_heading_error_rad": 1.6523974277706728
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "final_selection": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "completion_time_s": Infinity,
+        "terminal_position_error_m": Infinity,
+        "terminal_heading_error_rad": Infinity,
+        "orbit_used": false,
+        "orbit_direction": "none",
+        "orbit_sweep_rad": 0.0
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 18.66860922661387,
+              "terminal_heading_error_rad": 2.6269309398007614
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 20,
+        "variant_kind": "flip_first"
+      },
+      "final_selection": {
+        "feasible": true,
+        "source": "cbf_mpc_guided",
+        "guide_source": "orbit_se2_hybrid",
+        "solver_status": "guide_passthrough:infeasible",
+        "geom_length_m": 5.763433910877801,
+        "completion_time_s": 4.799999999999999,
+        "terminal_position_error_m": 0.4868727583670063,
+        "terminal_heading_error_rad": 0.16437103922642526,
+        "orbit_used": true,
+        "orbit_direction": "cw",
+        "orbit_sweep_rad": 0.7853981633974483
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            60.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            60.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4868727583670063,
+              "terminal_heading_error_rad": 0.16437103922642526
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "cbf_mpc_guided",
+            "guide_source": "orbit_se2_hybrid",
+            "solver_status": "guide_passthrough:infeasible",
+            "orbit_used": true,
+            "orbit_direction": "cw",
+            "orbit_sweep_rad": 0.7853981633974483,
+            "terminal_position_error_m": 0.4868727583670063,
+            "terminal_heading_error_rad": 0.16437103922642526
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_direct_dubins"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_direct_dubins",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:user_limit"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4838173376373848,
+              "terminal_heading_error_rad": 0.03617779805792143
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "cbf_mpc_guided",
+            "guide_source": "orbit_direct_dubins",
+            "solver_status": "guide_passthrough:user_limit",
+            "orbit_used": true,
+            "orbit_direction": "cw",
+            "orbit_sweep_rad": 1.5707963267948966,
+            "terminal_position_error_m": 0.4838173376373848,
+            "terminal_heading_error_rad": 0.03617779805792143
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            62.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.9406476237434052,
+              "terminal_heading_error_rad": 0.8094343120923395
+            },
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.6241220507218554,
+              "terminal_heading_error_rad": 1.4795488196858653
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 18,
+        "variant_kind": "base"
+      },
+      "final_selection": {
+        "feasible": true,
+        "source": "cbf_mpc_guided",
+        "guide_source": "orbit_astar_raw",
+        "solver_status": "guide_passthrough:infeasible",
+        "geom_length_m": 4.468417970021412,
+        "completion_time_s": 7.799999999999988,
+        "terminal_position_error_m": 0.4906167484027535,
+        "terminal_heading_error_rad": 0.1674606803940737,
+        "orbit_used": true,
+        "orbit_direction": "cw",
+        "orbit_sweep_rad": 0.2617993877991494
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            63.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.999191947389799,
+              "terminal_heading_error_rad": 0.2874552125940788
+            },
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4906167484027535,
+              "terminal_heading_error_rad": 0.1674606803940737
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "cbf_mpc_guided",
+            "guide_source": "orbit_astar_raw",
+            "solver_status": "guide_passthrough:infeasible",
+            "orbit_used": true,
+            "orbit_direction": "cw",
+            "orbit_sweep_rad": 0.2617993877991494,
+            "terminal_position_error_m": 0.4906167484027535,
+            "terminal_heading_error_rad": 0.1674606803940737
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            75.0,
+            64.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 1.5707963267948966,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 1.8958216472935314,
+              "terminal_heading_error_rad": 0.2271690523398604
+            },
+            {
+              "feasible": true,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4750954611340276,
+              "terminal_heading_error_rad": 0.13981430641880088
+            }
+          ],
+          "selection": {
+            "feasible": true,
+            "source": "cbf_mpc_guided",
+            "guide_source": "orbit_astar_raw",
+            "solver_status": "guide_passthrough:infeasible",
+            "orbit_used": true,
+            "orbit_direction": "cw",
+            "orbit_sweep_rad": 0.2617993877991494,
+            "terminal_position_error_m": 0.4750954611340276,
+            "terminal_heading_error_rad": 0.13981430641880088
+          }
+        }
+      ]
+    },
+    {
+      "cell23_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "cell31_pattern": {
+        "pattern_id": 2,
+        "variant_kind": "flip_last"
+      },
+      "final_selection": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "completion_time_s": Infinity,
+        "terminal_position_error_m": Infinity,
+        "terminal_heading_error_rad": Infinity,
+        "orbit_used": false,
+        "orbit_direction": "none",
+        "orbit_sweep_rad": 0.0
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "se2_astar_bezier",
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_se2_hybrid"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_se2_hybrid",
+              "final_source": "cbf_mpc_guided",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible"
+            }
+          ],
+          "validation_attempts": [
+            {
+              "feasible": false,
+              "reached_goal": false,
+              "terminal_position_error_m": 18.66860922661387,
+              "terminal_heading_error_rad": 2.6269309398007614
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            77.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [
+                "orbit_astar_raw"
+              ],
+              "orbit_source_count": 1
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            },
+            {
+              "guide_source": "orbit_astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            78.0,
+            59.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 3.1372072553275623,
+          "next_heading": 0.0043853982622310515,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        },
+        {
+          "prev_point": [
+            76.0,
+            59.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 3.141592653589793,
+          "next_heading": 0.0,
+          "candidate_batches": [
+            {
+              "sources": [
+                "astar_raw"
+              ],
+              "orbit_source_count": 0
+            },
+            {
+              "sources": [],
+              "orbit_source_count": 0
+            }
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "final_source": "infeasible",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked"
+            }
+          ],
+          "selection": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "orbit_used": false,
+            "orbit_direction": "none",
+            "orbit_sweep_rad": 0.0,
+            "terminal_position_error_m": Infinity,
+            "terminal_heading_error_rad": Infinity
+          }
+        }
+      ]
+    }
+  ]
+}

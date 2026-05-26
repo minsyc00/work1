@@ -1,0 +1,74 @@
+{
+  "map": "D:\\code\\work1\\src\\testmap3\\map_L80_n3_poly_r2_b2_l4_seed0.json",
+  "started_at_epoch_s": 1779785952.3444142,
+  "completed": false,
+  "elapsed_s": 446.5810537999969,
+  "functions": {
+    "_select_transfer": {
+      "calls": 2141,
+      "total_s": 429.35625429998254,
+      "max_s": 12.399327899998752,
+      "failures": 0
+    },
+    "_solve_pattern_dp": {
+      "calls": 2,
+      "total_s": 87.045621199999,
+      "max_s": 56.14027899999928,
+      "failures": 1
+    },
+    "astar_path_in_inflated_free_space": {
+      "calls": 317,
+      "total_s": 60.29191790000914,
+      "max_s": 3.2701037999977416,
+      "failures": 0
+    },
+    "build_transfer_candidates": {
+      "calls": 182,
+      "total_s": 12.614635100020678,
+      "max_s": 0.18941039999845088,
+      "failures": 0
+    },
+    "_build_orbit_reorientation_candidates": {
+      "calls": 28,
+      "total_s": 47.36839109997891,
+      "max_s": 3.2700511000002734,
+      "failures": 0
+    },
+    "_try_dynamic_pattern_dp": {
+      "calls": 1,
+      "total_s": 175.6040585999981,
+      "max_s": 175.6040585999981,
+      "failures": 0
+    },
+    "se2_hybrid_path_in_inflated_free_space": {
+      "calls": 31,
+      "total_s": 18.150788500002818,
+      "max_s": 2.962467299999844,
+      "failures": 0
+    },
+    "_single_side_repair": {
+      "calls": 2,
+      "total_s": 100.27208749999772,
+      "max_s": 81.32640049999827,
+      "failures": 0
+    },
+    "_joint_local_repair": {
+      "calls": 1,
+      "total_s": 42.7257196999999,
+      "max_s": 42.7257196999999,
+      "failures": 0
+    },
+    "_repair_patterns_with_dynamic_validation": {
+      "calls": 1,
+      "total_s": 143.00148999999874,
+      "max_s": 143.00148999999874,
+      "failures": 0
+    }
+  },
+  "exception": {
+    "type": "RuntimeError",
+    "message": "Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 815, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 800, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1874, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 333, in optimize_partition_paths_mvp\n    solution = _assemble_tour_dp(\n               ^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 866, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 800, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1874, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 96, in <module>\n  File \"D:\\code\\work1\\src\\paper1\\metrics.py\", line 243, in run_and_measure_one_case\n    plans = optimize_partition_paths_mvp(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 345, in optimize_partition_paths_mvp\n    raise RuntimeError(\nRuntimeError: Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.\n"
+  },
+  "result_summary": null
+}

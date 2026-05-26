@@ -1,0 +1,10 @@
+Timeout (0:04:00)!
+Thread 0x0000998c (most recent call first):
+  File "D:\code\work1\src\paper1\paper2_candidate_patterns.py", line 258 in _densify_polyline_max_step
+  File "D:\code\work1\src\paper1\paper2_candidate_patterns.py", line 988 in generate_candidate_patterns_mvp
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 226 in _load_pattern_list
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 257 in _build_pattern_lists
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1043 in _assemble_tour_dp
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340 in optimize_partition_paths_mvp
+  File "D:\code\work1\src\paper1\metrics.py", line 243 in run_and_measure_one_case
+  File "<stdin>", line 97 in <module>

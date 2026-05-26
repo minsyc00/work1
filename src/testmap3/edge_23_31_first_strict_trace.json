@@ -1,0 +1,469 @@
+{
+  "elapsed_s": 452.14977622032166,
+  "exception": {
+    "type": "RuntimeError",
+    "message": "Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: captured first strict 23->31 trace",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1025, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1010, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 2099, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 340, in optimize_partition_paths_mvp\n    solution = _assemble_tour_dp(\n               ^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1059, in _assemble_tour_dp\n    selected_patterns, repaired, repair_summary = _repair_patterns_with_dynamic_validation(\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1905, in _repair_patterns_with_dynamic_validation\n    trial = _single_side_repair(\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1819, in _single_side_repair\n    feasible, edge_geom, edge_cost = _evaluate_edge_subset(\n                                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 840, in _evaluate_edge_subset\n    sel = _edge_transfer_for_index(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<stdin>\", line 68, in wrapped_edge_transfer\nStopAfterTrace: captured first strict 23->31 trace\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 151, in <module>\n  File \"D:\\code\\work1\\src\\paper1\\metrics.py\", line 243, in run_and_measure_one_case\n    plans = optimize_partition_paths_mvp(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 352, in optimize_partition_paths_mvp\n    raise RuntimeError(\nRuntimeError: Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: captured first strict 23->31 trace\n"
+  },
+  "trace": {
+    "edge_transfer": {
+      "from_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 2,
+          "candidate_sources": [
+            "se2_astar_bezier",
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 10,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 16.499999999999964,
+              "terminal_position_error_m": 1.9417107051102074,
+              "terminal_heading_error_rad": 2.3320222217698205
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked",
+              "final_source": "infeasible",
+              "qp_solves": 1,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            58.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "infeasible:short_turn_blocked",
+              "final_source": "infeasible",
+              "qp_solves": 1,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 11,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 17.999999999999986,
+              "terminal_position_error_m": 1.769798288899238,
+              "terminal_heading_error_rad": 2.1994672636839017
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            76.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 13,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 19.70000000000001,
+              "terminal_position_error_m": 2.0221830199808344,
+              "terminal_heading_error_rad": 2.104247337935867
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 10,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 16.99999999999997,
+              "terminal_position_error_m": 1.8599147358751973,
+              "terminal_heading_error_rad": 2.0212795232984746
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            57.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 10,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 16.29999999999996,
+              "terminal_position_error_m": 2.332773272823348,
+              "terminal_heading_error_rad": 1.8057118578632387
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            77.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 12,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 18.799999999999997,
+              "terminal_position_error_m": 2.0211633435614185,
+              "terminal_heading_error_rad": 1.9452583668559242
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            56.0
+          ],
+          "next_point": [
+            78.0,
+            61.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": true,
+              "solver_status": "guide_passthrough:infeasible",
+              "final_source": "cbf_mpc_guided",
+              "qp_solves": 1,
+              "max_slack": 0.0
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 12,
+              "feasible": false,
+              "reached_goal": false,
+              "completion_time_s": 18.19999999999999,
+              "terminal_position_error_m": 2.3644015316552776,
+              "terminal_heading_error_rad": 1.7610975079122024
+            }
+          ],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_6dof_infeasible",
+            "geom_length_m": Infinity,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    }
+  }
+}

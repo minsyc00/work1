@@ -1,0 +1,4 @@
+{'stage': 'decompose_done', 'dt_s': 0.11066479999863077, 'cells': 32}
+{'stage': 'graph_done', 'dt_s': 0.0009465000002819579, 'nodes': 32}
+{'stage': 'partition_done', 'dt_s': 0.030513100002281135, 'sets': [14, 9, 9]}
+{'stage': 'macro_start', 'sid': 0, 'nodes': 14, 'initial_order': [18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]}

@@ -37,7 +37,7 @@ class AvoidanceConfig:
     orbit_reorientation_enabled: bool = True
     orbit_coarse_to_fine: bool = True
     orbit_coarse_sweep_step_rad: float = np.pi / 6.0
-    orbit_max_sweep_rad: float = 11.0 * np.pi / 6.0
+    orbit_max_sweep_rad: float = 2.0 * np.pi
     orbit_sweep_step_rad: float = np.pi / 12.0
     orbit_max_trials_per_direction: int = 1
     orbit_candidate_limit: int = 2
@@ -431,10 +431,12 @@ def _limit_transfer_candidates(
                 seen_dirs.add(direction)
             best_by_direction.append(cand)
         if len(best_by_direction) < orbit_limit:
+            selected_ids = {id(cand) for cand in best_by_direction}
             for cand in orbit_sorted:
-                if cand in best_by_direction:
+                if id(cand) in selected_ids:
                     continue
                 best_by_direction.append(cand)
+                selected_ids.add(id(cand))
                 if len(best_by_direction) >= orbit_limit:
                     break
         selected.extend(sorted(best_by_direction, key=_transfer_candidate_sort_key)[:orbit_limit])
@@ -616,6 +618,7 @@ def path_clearance_report(
     *,
     inflation: float,
     sample_ds: float,
+    query_cache: Optional[ObstacleQueryCache] = None,
 ) -> PathClearanceReport:
     polys = obstacles_to_polygons(obstacles)
     pts = np.asarray(points, dtype=float).reshape(-1, 2)
@@ -647,6 +650,7 @@ def path_clearance_report(
             polys,
             inflation=0.0,
             sample_ds=max(float(sample_ds), 1e-3),
+            query_cache=query_cache,
         )
     )
     inflated_collision = bool(
@@ -655,6 +659,7 @@ def path_clearance_report(
             polys,
             inflation=max(float(inflation), 0.0),
             sample_ds=max(float(sample_ds), 1e-3),
+            query_cache=query_cache,
         )
     )
     min_inflated = float(min_raw - max(float(inflation), 0.0)) if np.isfinite(min_raw) else float("inf")

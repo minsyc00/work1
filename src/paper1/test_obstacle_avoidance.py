@@ -9,9 +9,11 @@ import numpy as np
 from paper1.map_generation import ObstacleRect
 from paper1.obstacle_avoidance import (
     AvoidanceConfig,
+    TransferCandidatePath,
     build_obstacle_query_cache,
     astar_path_in_inflated_free_space,
     TransferSearchPolicy,
+    _limit_transfer_candidates,
     _point_polygon_distance,
     _path_respects_turn_radius,
     _string_pull,
@@ -27,6 +29,33 @@ from paper1.obstacle_avoidance import (
 
 
 class TestObstacleAvoidance(unittest.TestCase):
+    def test_limit_transfer_candidates_handles_orbit_paths_with_different_lengths(self) -> None:
+        cfg = AvoidanceConfig(candidate_budget=1, orbit_candidate_limit=2)
+        normal = TransferCandidatePath(
+            path=np.array([[0.0, 0.0], [1.0, 0.0]], dtype=float),
+            source="direct_dubins",
+        )
+        orbit_a = TransferCandidatePath(
+            path=np.array([[0.0, 0.0], [0.5, 0.2], [1.0, 0.4]], dtype=float),
+            source="orbit_se2_hybrid",
+            orbit_used=True,
+            orbit_direction="cw",
+            orbit_sweep_rad=float(np.pi / 2.0),
+        )
+        orbit_b = TransferCandidatePath(
+            path=np.array([[0.0, 0.0], [0.25, 0.1], [0.5, 0.2], [0.75, 0.3], [1.0, 0.4]], dtype=float),
+            source="orbit_astar_raw",
+            orbit_used=True,
+            orbit_direction="ccw",
+            orbit_sweep_rad=float(np.pi / 3.0),
+        )
+
+        limited = _limit_transfer_candidates([normal, orbit_a, orbit_b], cfg)
+
+        self.assertEqual(len(limited), 3)
+        self.assertTrue(any(cand.source == "direct_dubins" for cand in limited))
+        self.assertEqual(sum(1 for cand in limited if cand.source.startswith("orbit_")), 2)
+
     def test_astar_transfer_avoids_inflated_rectangle(self) -> None:
         obstacle = ObstacleRect(x_min=4.0, y_min=-1.0, x_max=6.0, y_max=1.0)
         cfg = AvoidanceConfig(inflation=0.5, grid_resolution=0.5, sample_ds=0.1, bounds_padding=1.0)

@@ -1,0 +1,67 @@
+{
+  "elapsed_s": 600.4695643000014,
+  "timed_out": true,
+  "sample_interval_s": 60.0,
+  "timeout_s": 600.0,
+  "top_stats": [
+    {
+      "name": "_select_transfer",
+      "calls": 1240,
+      "total_s": 510.7868481998521,
+      "avg_s": 0.41192487758052587,
+      "max_s": 103.88871690000087
+    },
+    {
+      "name": "build_cbf_mpc_guided_connector",
+      "calls": 13,
+      "total_s": 162.1374827999971,
+      "avg_s": 12.472114061538237,
+      "max_s": 42.69991160000063
+    },
+    {
+      "name": "_try_dynamic_pattern_dp",
+      "calls": 1,
+      "total_s": 125.56038629999966,
+      "avg_s": 125.56038629999966,
+      "max_s": 125.56038629999966
+    },
+    {
+      "name": "_solve_pattern_dp",
+      "calls": 2,
+      "total_s": 73.42067080000561,
+      "avg_s": 36.710335400002805,
+      "max_s": 56.03884320000361
+    },
+    {
+      "name": "_edge_search_profile",
+      "calls": 561,
+      "total_s": 23.422781000102987,
+      "avg_s": 0.0417518377898449,
+      "max_s": 11.589038899997831
+    },
+    {
+      "name": "evaluate_open_transfer_path",
+      "calls": 13,
+      "total_s": 4.73106020000705,
+      "avg_s": 0.36392770769285004,
+      "max_s": 0.5310341000003973
+    },
+    {
+      "name": "_selection_clearance_report",
+      "calls": 29,
+      "total_s": 2.3374404000060167,
+      "avg_s": 0.08060139310365574,
+      "max_s": 0.16185609999956796
+    },
+    {
+      "name": "_edge_transfer_for_index",
+      "calls": 1,
+      "total_s": 4.690000059781596e-05,
+      "avg_s": 4.690000059781596e-05,
+      "max_s": 4.690000059781596e-05
+    }
+  ],
+  "stack_sample_count": 11,
+  "exception": null,
+  "result_summary": null
+}

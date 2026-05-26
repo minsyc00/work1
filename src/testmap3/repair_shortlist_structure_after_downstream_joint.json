@@ -1,0 +1,344 @@
+{
+  "call_order": [
+    "right",
+    "left",
+    "downstream_1"
+  ],
+  "repair_summary": {
+    "repair_mode": "none",
+    "repair_edge_index": 1,
+    "repair_target_indices": [
+      0,
+      1,
+      2
+    ],
+    "repair_attempt_counts": {
+      "single_side": 3,
+      "joint": 1,
+      "sweep": 3
+    },
+    "single_side_repair_success": null,
+    "joint_repair_used": false
+  },
+  "repaired_flag": false,
+  "final_pattern_ids": [
+    7,
+    0,
+    0
+  ],
+  "shortlist_records": [
+    {
+      "idx": 0,
+      "cell_id": 18,
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "cell_id": 23,
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 0,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "cell_id": 31,
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 20,
+          "variant_kind": "flip_first"
+        },
+        {
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 2,
+          "variant_kind": "flip_last"
+        }
+      ]
+    },
+    {
+      "idx": 0,
+      "cell_id": 18,
+      "edge_indices": [
+        0,
+        1
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "cell_id": 23,
+      "edge_indices": [
+        1,
+        2
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 0,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "cell_id": 31,
+      "edge_indices": [
+        2
+      ],
+      "shortlist": [
+        {
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 20,
+          "variant_kind": "flip_first"
+        },
+        {
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "pattern_id": 2,
+          "variant_kind": "flip_last"
+        }
+      ]
+    }
+  ],
+  "subset_call_count": 18,
+  "subset_call_preview": [
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 20,
+          "variant_kind": "flip_first"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 2,
+          "variant_kind": "flip_last"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 20,
+          "variant_kind": "flip_first"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 18,
+          "variant_kind": "base"
+        }
+      ]
+    },
+    {
+      "edge_indices": [
+        0,
+        1,
+        2
+      ],
+      "patterns": [
+        {
+          "cell_id": 18,
+          "pattern_id": 7,
+          "variant_kind": "flip_first"
+        },
+        {
+          "cell_id": 23,
+          "pattern_id": 0,
+          "variant_kind": "base"
+        },
+        {
+          "cell_id": 31,
+          "pattern_id": 2,
+          "variant_kind": "flip_last"
+        }
+      ]
+    }
+  ]
+}

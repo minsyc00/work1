@@ -1,0 +1,672 @@
+=== sample 1 @ 60.0s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 912, in _assemble_tour_dp
+    geometry_dp = _solve_pattern_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1454, in _solve_pattern_dp
+    sel = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3199, in _select_transfer
+    return _surrogate_transfer_selection(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3117, in _surrogate_transfer_selection
+    report = path_clearance_report(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 643, in path_clearance_report
+    min_raw = min(min_raw, _point_polygon_distance(p, verts))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2246, in _point_segment_distance
+    return float(np.linalg.norm(p - q))
+  File "D:\code\work1\.pydeps\numpy\linalg\_linalg.py", line 2768, in norm
+    sqnorm = x.dot(x)
+
+
+=== sample 2 @ 120.3s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 976, in _assemble_tour_dp
+    dynamic_dp = _try_dynamic_pattern_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1230, in _try_dynamic_pattern_dp
+    reduced_lists = _reduce_pattern_lists_for_dynamic_dp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1312, in _reduce_pattern_lists_for_dynamic_dp
+    in_sel = _select_start_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2844, in _select_start_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3684, in _select_transfer
+    connector_candidates, transfer_key, active_cfg = _load_candidates(avoidance_config)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3296, in _load_candidates
+    connector_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1074, in build_transfer_candidates
+    _append_portal_raw_candidate(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 937, in _append_portal_raw_candidate
+    report = path_clearance_report(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 657, in path_clearance_report
+    path_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 599, in path_collides_inflated
+    if point_blocked(p, obstacles, inflation=inflation, query_cache=query_cache):
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 695, in point_blocked
+    if radius > 0.0 and _point_polygon_distance(p, verts) <= radius:
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2246, in _point_segment_distance
+    return float(np.linalg.norm(p - q))
+  File "D:\code\work1\.pydeps\numpy\linalg\_linalg.py", line 2768, in norm
+    sqnorm = x.dot(x)
+
+
+=== sample 3 @ 180.3s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 976, in _assemble_tour_dp
+    dynamic_dp = _try_dynamic_pattern_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1252, in _try_dynamic_pattern_dp
+    return _solve_pattern_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1454, in _solve_pattern_dp
+    sel = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3684, in _select_transfer
+    connector_candidates, transfer_key, active_cfg = _load_candidates(avoidance_config)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3296, in _load_candidates
+    connector_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 980, in build_transfer_candidates
+    _append_candidate(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 838, in _append_candidate
+    if not _transfer_path_is_valid(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2061, in _transfer_path_is_valid
+    if obstacles and path_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 599, in path_collides_inflated
+    if point_blocked(p, obstacles, inflation=inflation, query_cache=query_cache):
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 695, in point_blocked
+    if radius > 0.0 and _point_polygon_distance(p, verts) <= radius:
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2244, in _point_segment_distance
+    t = min(max(float(np.dot(p - p0, d) / denom), 0.0), 1.0)
+
+
+=== sample 4 @ 240.3s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3626, in _pick_best
+    orbit_candidates, orbit_transfer_key, orbit_cfg = _load_candidates(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3296, in _load_candidates
+    connector_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1240, in build_transfer_candidates
+    _append_orbit_family()
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 901, in _append_orbit_family
+    _build_orbit_reorientation_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1362, in _build_orbit_reorientation_candidates
+    continuation_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1219, in build_transfer_candidates
+    if not _transfer_path_is_valid(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2061, in _transfer_path_is_valid
+    if obstacles and path_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 603, in path_collides_inflated
+    if segment_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 733, in segment_collides_inflated
+    return _segment_collides_geometry(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 268, in _segment_collides_geometry
+    if point_blocked(p0, obstacles, inflation=inflation, query_cache=None) or point_blocked(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 695, in point_blocked
+    if radius > 0.0 and _point_polygon_distance(p, verts) <= radius:
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2244, in _point_segment_distance
+    t = min(max(float(np.dot(p - p0, d) / denom), 0.0), 1.0)
+
+
+=== sample 5 @ 300.3s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3457, in _pick_best
+    cbf_result = build_cbf_mpc_guided_connector(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 153, in build_cbf_mpc_guided_connector
+    qp_result, iters_used = _solve_guided_mpc_step(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 386, in _solve_guided_mpc_step
+    candidate = _solve_linearized_qp(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 534, in _solve_linearized_qp
+    prob.solve(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 1117, in _solve
+    data, solving_chain, inverse_data = self.get_problem_data(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 877, in get_problem_data
+    data, inverse_data = solving_chain.apply(self, verbose)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\chain.py", line 97, in apply
+    problem, inv = r.apply(problem)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\cone_matrix_stuffing.py", line 419, in apply
+    params_to_problem_data = extractor.affine(expr_list)
+  File "D:\code\work1\.pydeps\cvxpy\utilities\coeff_extractor.py", line 71, in affine
+    return canonInterface.get_problem_matrix(op_list,
+  File "D:\code\work1\.pydeps\cvxpy\cvxcore\python\canonInterface.py", line 297, in get_problem_matrix
+    return build_matrix(id_to_col, param_to_size, param_to_col, var_length, constr_length, linOps)
+  File "D:\code\work1\.pydeps\cvxpy\cvxcore\python\cppbackend.py", line 60, in build_matrix
+    problemData = cvxcore.build_matrix(
+  File "D:\code\work1\.pydeps\cvxpy\cvxcore\python\cvxcore.py", line 993, in build_matrix
+    return _cvxcore.build_matrix(*args)
+
+
+=== sample 6 @ 360.4s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3632, in _pick_best
+    orbit_best = _pick_best(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3457, in _pick_best
+    cbf_result = build_cbf_mpc_guided_connector(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 153, in build_cbf_mpc_guided_connector
+    qp_result, iters_used = _solve_guided_mpc_step(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 386, in _solve_guided_mpc_step
+    candidate = _solve_linearized_qp(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 534, in _solve_linearized_qp
+    prob.solve(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 1117, in _solve
+    data, solving_chain, inverse_data = self.get_problem_data(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 877, in get_problem_data
+    data, inverse_data = solving_chain.apply(self, verbose)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\chain.py", line 97, in apply
+    problem, inv = r.apply(problem)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\cone_matrix_stuffing.py", line 405, in apply
+    params_to_P, params_to_c, flattened_variable = self.stuffed_objective(
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\cone_matrix_stuffing.py", line 359, in stuffed_objective
+    params_to_P, params_to_c = extractor.quad_form(expr)
+  File "D:\code\work1\.pydeps\cvxpy\utilities\coeff_extractor.py", line 381, in quad_form
+    coeffs, constant = self.extract_quadratic_coeffs(root.args[0],
+  File "D:\code\work1\.pydeps\cvxpy\utilities\coeff_extractor.py", line 100, in extract_quadratic_coeffs
+    param_coeffs = canonInterface.get_problem_matrix(op_list,
+  File "D:\code\work1\.pydeps\cvxpy\cvxcore\python\canonInterface.py", line 297, in get_problem_matrix
+    return build_matrix(id_to_col, param_to_size, param_to_col, var_length, constr_length, linOps)
+  File "D:\code\work1\.pydeps\cvxpy\cvxcore\python\cppbackend.py", line 102, in build_matrix
+    A = sp.csc_array((V, (I, J)), shape=output_shape)
+  File "D:\code\work1\.pydeps\scipy\sparse\_compressed.py", line 60, in __init__
+    self.sum_duplicates()
+  File "D:\code\work1\.pydeps\scipy\sparse\_compressed.py", line 1070, in sum_duplicates
+    self.sort_indices()
+  File "D:\code\work1\.pydeps\scipy\sparse\_compressed.py", line 1115, in sort_indices
+    csr_sort_indices(M, self.indptr, self.indices, self.data)
+
+
+=== sample 7 @ 420.6s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3626, in _pick_best
+    orbit_candidates, orbit_transfer_key, orbit_cfg = _load_candidates(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3296, in _load_candidates
+    connector_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1240, in build_transfer_candidates
+    _append_orbit_family()
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 901, in _append_orbit_family
+    _build_orbit_reorientation_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1362, in _build_orbit_reorientation_candidates
+    continuation_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1216, in build_transfer_candidates
+    _append_candidate(smoothed, "se2_astar_bezier", turn_radius_check=turn_radius, guide_generation_stage="astar")
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 838, in _append_candidate
+    if not _transfer_path_is_valid(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2061, in _transfer_path_is_valid
+    if obstacles and path_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 603, in path_collides_inflated
+    if segment_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 711, in segment_collides_inflated
+    if point_blocked(p0, obstacles, inflation=inflation, query_cache=query_cache) or point_blocked(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 695, in point_blocked
+    if radius > 0.0 and _point_polygon_distance(p, verts) <= radius:
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2246, in _point_segment_distance
+    return float(np.linalg.norm(p - q))
+  File "D:\code\work1\.pydeps\numpy\linalg\_linalg.py", line 2768, in norm
+    sqnorm = x.dot(x)
+
+
+=== sample 8 @ 480.6s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3626, in _pick_best
+    orbit_candidates, orbit_transfer_key, orbit_cfg = _load_candidates(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3296, in _load_candidates
+    connector_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1240, in build_transfer_candidates
+    _append_orbit_family()
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 901, in _append_orbit_family
+    _build_orbit_reorientation_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1362, in _build_orbit_reorientation_candidates
+    continuation_candidates = build_transfer_candidates(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1091, in build_transfer_candidates
+    se2_path = se2_hybrid_path_in_inflated_free_space(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 1646, in se2_hybrid_path_in_inflated_free_space
+    if not _transfer_path_is_valid(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2061, in _transfer_path_is_valid
+    if obstacles and path_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 603, in path_collides_inflated
+    if segment_collides_inflated(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 733, in segment_collides_inflated
+    return _segment_collides_geometry(
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 284, in _segment_collides_geometry
+    if point_blocked(p, obstacles, inflation=inflation, query_cache=None):
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 695, in point_blocked
+    if radius > 0.0 and _point_polygon_distance(p, verts) <= radius:
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2232, in _point_polygon_distance
+    best = min(best, _point_segment_distance(p, a, b))
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2244, in _point_segment_distance
+    t = min(max(float(np.dot(p - p0, d) / denom), 0.0), 1.0)
+
+
+=== sample 9 @ 540.6s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3457, in _pick_best
+    cbf_result = build_cbf_mpc_guided_connector(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 153, in build_cbf_mpc_guided_connector
+    qp_result, iters_used = _solve_guided_mpc_step(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 386, in _solve_guided_mpc_step
+    candidate = _solve_linearized_qp(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 534, in _solve_linearized_qp
+    prob.solve(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 1117, in _solve
+    data, solving_chain, inverse_data = self.get_problem_data(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 877, in get_problem_data
+    data, inverse_data = solving_chain.apply(self, verbose)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\chain.py", line 97, in apply
+    problem, inv = r.apply(problem)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 67, in apply
+    canon_constr, aux_constr = self.canonicalize_tree(
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 104, in canonicalize_tree
+    canon_expr, c = self.canonicalize_expr(expr, canon_args, affine_above)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 147, in canonicalize_expr
+    return expr.copy(args), []
+  File "D:\code\work1\.pydeps\cvxpy\utilities\canonical.py", line 110, in copy
+    return type(self)(*(args + data))
+  File "D:\code\work1\.pydeps\cvxpy\constraints\zero.py", line 103, in __init__
+    self._expr = lhs - rhs
+  File "D:\code\work1\.pydeps\cvxpy\expressions\expression.py", line 53, in cast_op
+    return binary_op(self, other)
+  File "D:\code\work1\.pydeps\cvxpy\expressions\expression.py", line 793, in __sub__
+    return self + -other
+  File "D:\code\work1\.pydeps\cvxpy\expressions\expression.py", line 53, in cast_op
+    return binary_op(self, other)
+  File "D:\code\work1\.pydeps\cvxpy\expressions\expression.py", line 777, in __add__
+    return cvxtypes.add_expr()([self, other])
+  File "D:\code\work1\.pydeps\cvxpy\atoms\affine\add_expr.py", line 37, in __init__
+    super(AddExpression, self).__init__(*arg_groups)
+  File "D:\code\work1\.pydeps\cvxpy\atoms\atom.py", line 55, in __init__
+    super(Atom, self).__init__()
+  File "D:\code\work1\.pydeps\cvxpy\expressions\expression.py", line 143, in __init__
+    def __init__(self):
+
+
+=== sample 10 @ 600.0s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3632, in _pick_best
+    orbit_best = _pick_best(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3457, in _pick_best
+    cbf_result = build_cbf_mpc_guided_connector(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 153, in build_cbf_mpc_guided_connector
+    qp_result, iters_used = _solve_guided_mpc_step(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 386, in _solve_guided_mpc_step
+    candidate = _solve_linearized_qp(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 534, in _solve_linearized_qp
+    prob.solve(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 1117, in _solve
+    data, solving_chain, inverse_data = self.get_problem_data(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 877, in get_problem_data
+    data, inverse_data = solving_chain.apply(self, verbose)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\chain.py", line 97, in apply
+    problem, inv = r.apply(problem)
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 67, in apply
+    canon_constr, aux_constr = self.canonicalize_tree(
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 106, in canonicalize_tree
+    return canon_expr, constrs
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 106, in canonicalize_tree
+    return canon_expr, constrs
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 106, in canonicalize_tree
+    return canon_expr, constrs
+  [Previous line repeated 1 more time]
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\dcp2cone.py", line 140, in canonicalize_expr
+    return self.quad_canon_methods[type(expr)](expr, args,
+  File "D:\code\work1\.pydeps\cvxpy\reductions\dcp2cone\canonicalizers\quad\power_canon.py", line 40, in power_canon
+    return SymbolicQuadForm(t, sp.eye_array(t.size), expr), [affine_expr == t]
+  File "D:\code\work1\.pydeps\scipy\sparse\_construct.py", line 638, in eye_array
+    return _eye(m, n, k, dtype, format)
+  File "D:\code\work1\.pydeps\scipy\sparse\_construct.py", line 675, in _eye
+    return diags_sparse(data, offsets=[k], shape=(m, n), dtype=dtype).asformat(format)
+  File "D:\code\work1\.pydeps\scipy\sparse\_construct.py", line 442, in diags_array
+    return dia_array((data_arr, offsets), shape=(m, n)).asformat(format)
+  File "D:\code\work1\.pydeps\scipy\sparse\_dia.py", line 97, in __init__
+    if len(np.unique(self.offsets)) != len(self.offsets):
+  File "D:\code\work1\.pydeps\numpy\lib\_arraysetops_impl.py", line 299, in unique
+    return _unpack_tuple(ret)
+  File "D:\code\work1\.pydeps\numpy\lib\_arraysetops_impl.py", line 378, in _unique1d
+    return (conv.wrap(hash_unique),)
+
+
+=== sample 11 @ 600.5s ===
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<stdin>", line 95, in target
+  File "D:\code\work1\src\paper1\metrics.py", line 243, in run_and_measure_one_case
+    plans = optimize_partition_paths_mvp(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 340, in optimize_partition_paths_mvp
+    solution = _assemble_tour_dp(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1025, in _assemble_tour_dp
+    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1010, in _finalize_selected_patterns
+    return _build_transfer_plan_for_patterns(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2104, in _build_transfer_plan_for_patterns
+    sel = _edge_transfer_for_index(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3011, in _edge_transfer_for_index
+    selection = _select_pattern_transition(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2871, in _select_pattern_transition
+    return _select_transition_from_states(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2952, in _select_transition_from_states
+    best = _evaluate_pairs(batch)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2903, in _evaluate_pairs
+    sel = _select_transfer(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3708, in _select_transfer
+    best = _pick_best(connector_candidates, transfer_key, active_cfg)
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3632, in _pick_best
+    orbit_best = _pick_best(
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3457, in _pick_best
+    cbf_result = build_cbf_mpc_guided_connector(
+  File "<stdin>", line 41, in wrapped
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 153, in build_cbf_mpc_guided_connector
+    qp_result, iters_used = _solve_guided_mpc_step(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 386, in _solve_guided_mpc_step
+    candidate = _solve_linearized_qp(
+  File "D:\code\work1\src\paper1\cbf_mpc_connector.py", line 534, in _solve_linearized_qp
+    prob.solve(
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "D:\code\work1\.pydeps\cvxpy\problems\problem.py", line 1144, in _solve
+    solution = solving_chain.solve_via_data(
+  File "D:\code\work1\.pydeps\cvxpy\reductions\solvers\solving_chain.py", line 562, in solve_via_data
+    return self.solver.solve_via_data(data, warm_start, verbose,
+  File "D:\code\work1\.pydeps\cvxpy\reductions\solvers\qp_solvers\osqp_qpif.py", line 149, in solve_via_data
+    solver = osqp.OSQP()
+  File "D:\code\work1\.pydeps\osqp\interface.py", line 147, in __init__
+    self.algebra = kwargs.pop('algebra') if 'algebra' in kwargs else default_algebra()
+  File "D:\code\work1\.pydeps\osqp\interface.py", line 48, in default_algebra
+    if algebra_available(algebra):
+  File "D:\code\work1\.pydeps\osqp\interface.py", line 33, in algebra_available
+    importlib.import_module(module)
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1532, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1506, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1605, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 147, in _path_stat

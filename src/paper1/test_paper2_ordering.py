@@ -17,6 +17,7 @@ from paper1.paper2_mvp_planner import (
     _avoidance_config,
     _build_transfer_plan_for_patterns,
     _corridor_trim_distance,
+    _edge_transfer_for_index,
     _evaluate_edge_subset,
     _joint_local_repair,
     _local_candidate_shortlist,
@@ -120,19 +121,12 @@ class TestPaper2Ordering(unittest.TestCase):
         cache_sentinel = object()
         seen_caches: list[object] = []
 
-        def _fake_build_candidates(*args, **kwargs):
+        def _fake_segment_collides(*args, **kwargs):
             seen_caches.append(kwargs.get("query_cache"))
-            start = np.asarray(args[0], dtype=float).reshape(2)
-            goal = np.asarray(args[1], dtype=float).reshape(2)
-            return [
-                TransferCandidatePath(
-                    path=np.vstack([start, goal]),
-                    source="direct_dubins",
-                )
-            ]
+            return False
 
         with patch("paper1.paper2_ordering.build_obstacle_query_cache", return_value=cache_sentinel) as cache_mock:
-            with patch("paper1.paper2_ordering.build_transfer_candidates", side_effect=_fake_build_candidates):
+            with patch("paper1.paper2_ordering.segment_collides_inflated", side_effect=_fake_segment_collides):
                 improved = improve_order_two_opt_macro(
                     order,
                     cells,
@@ -147,6 +141,31 @@ class TestPaper2Ordering(unittest.TestCase):
         self.assertGreaterEqual(len(seen_caches), 1)
         self.assertTrue(all(cache is cache_sentinel for cache in seen_caches))
         cache_mock.assert_called_once()
+
+    def test_macro_two_opt_uses_surrogate_cost_without_real_transfer_search(self) -> None:
+        cells = [
+            _square_cell(10, (0.0, 0.0)),
+            _square_cell(11, (2.0, 0.0)),
+            _square_cell(12, (4.0, 0.0)),
+            _square_cell(13, (6.0, 0.0)),
+        ]
+        order = MacroVisitOrder(cell_ids=[10, 12, 11, 13], cost_estimate=0.0, seed_method="nearest_neighbor")
+        survey_cfg = USVSurveyConfig(alpha_v=1.0, alpha_w=0.5, swath_width_b=1.0, window_length_l=2.0)
+        fusion_cfg = FusionPlanConfig(transfer_mode="cbf_mpc_guided", obstacle_avoidance=False, strict_intracell_turns=False)
+
+        with patch(
+            "paper1.paper2_ordering.build_transfer_candidates",
+            side_effect=AssertionError("macro ordering should not call real transfer search"),
+            create=True,
+        ):
+            improved = improve_order_two_opt_macro(
+                order,
+                cells,
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+            )
+
+        self.assertEqual(sorted(improved.cell_ids), [10, 11, 12, 13])
 
     def test_mvp_planner_uses_lightweight_ordering(self) -> None:
         cells = [
@@ -2068,7 +2087,7 @@ class TestPaper2Ordering(unittest.TestCase):
                     failed_edge_index=1,
                 )
 
-        self.assertEqual(call_order, ["right", "left", "joint"])
+        self.assertEqual(call_order, ["right", "left", "downstream_1", "joint"])
         self.assertEqual([int(p.pattern_id) for p in repaired], [4, 6])
         self.assertEqual(summary["repair_mode"], "joint")
         self.assertTrue(bool(summary["joint_repair_used"]))
@@ -2118,10 +2137,10 @@ class TestPaper2Ordering(unittest.TestCase):
                         target_indices=[0, 1, 2, 3],
                         max_passes=1,
                         failed_edge_index=2,
-                    )
+        )
 
         self.assertEqual([int(p.pattern_id) for p in repaired], [0, 0, 0, 0])
-        self.assertEqual(summary["repair_target_indices"], [1, 2])
+        self.assertEqual(summary["repair_target_indices"], [1, 2, 3])
 
     def test_strict_repair_beam_width_respects_config(self) -> None:
         survey_cfg = USVSurveyConfig(alpha_v=1.0, alpha_w=1.0, swath_width_b=1.0, window_length_l=2.0)
@@ -2248,12 +2267,84 @@ class TestPaper2Ordering(unittest.TestCase):
                 edge_indices=[1],
             )
 
-        self.assertEqual(sorted(recorded["surrogate"]), [0, 1, 2, 3, 4, 5])
+        self.assertFalse(recorded["surrogate"])
         self.assertTrue(recorded["screen"])
         self.assertTrue(all(pid in {0, 1, 2, 3} for pid in recorded["screen"]))
         self.assertFalse(recorded["strict"])
         self.assertGreaterEqual(len(shortlist), 2)
         self.assertEqual(caches.runtime_stats.repair_surrogate_prefilter_count, 4)
+
+    def test_edge_transfer_for_index_uses_selection_cache(self) -> None:
+        survey_cfg = USVSurveyConfig(alpha_v=1.0, alpha_w=1.0, swath_width_b=1.0, window_length_l=2.0)
+        fusion_cfg = FusionPlanConfig(transfer_mode="cbf_mpc_guided", obstacle_avoidance=False)
+        caches = _PlannerCaches(pattern_cache={}, connector_cache={}, dynamic_eval_cache={}, cbf_connector_cache={})
+
+        def _pattern(cell_id: int, pattern_id: int, x: float) -> CandidatePattern:
+            return CandidatePattern(
+                cell_id=cell_id,
+                pattern_id=pattern_id,
+                scan_heading=0.0,
+                entry_point=np.array([x, 0.0], dtype=float),
+                exit_point=np.array([x, 1.0], dtype=float),
+                entry_heading=0.0,
+                exit_heading=0.0,
+                coverage_path=np.array([[x, 0.0], [x, 1.0]], dtype=float),
+                coverage_cost=0.0,
+                turn_count=0,
+            )
+
+        patterns = [_pattern(0, 0, 0.0), _pattern(1, 0, 1.0)]
+        validation = TransferValidationResult(
+            feasible=True,
+            path_length_m=1.0,
+            completion_time_s=1.0,
+            reached_goal=True,
+            terminal_position_error_m=0.0,
+            terminal_heading_error_rad=0.0,
+        )
+        selection = _TransferSelection(
+            feasible=True,
+            path=np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float),
+            geom_length_m=1.0,
+            validation=validation,
+            source="mock",
+            guide_source="mock",
+        )
+
+        with patch("paper1.paper2_mvp_planner._select_pattern_transition", return_value=selection) as selector_mock:
+            first = _edge_transfer_for_index(
+                patterns,
+                1,
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+                caches=caches,
+                start_point=None,
+                start_heading=None,
+                obstacles=None,
+                avoidance_config=None,
+                planning_bounds=None,
+                dynamic_validation_enabled=False,
+                transfer_eval_mode="screen",
+            )
+            second = _edge_transfer_for_index(
+                patterns,
+                1,
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+                caches=caches,
+                start_point=None,
+                start_heading=None,
+                obstacles=None,
+                avoidance_config=None,
+                planning_bounds=None,
+                dynamic_validation_enabled=False,
+                transfer_eval_mode="screen",
+            )
+
+        self.assertIs(first, selection)
+        self.assertIs(second, selection)
+        selector_mock.assert_called_once()
+        self.assertEqual(caches.edge_transfer_selection_cache_hits, 1)
 
     def test_evaluate_edge_subset_uses_repair_cache(self) -> None:
         survey_cfg = USVSurveyConfig(alpha_v=1.0, alpha_w=1.0, swath_width_b=1.0, window_length_l=2.0)
@@ -2402,6 +2493,80 @@ class TestPaper2Ordering(unittest.TestCase):
         self.assertIsNotNone(repaired)
         self.assertTrue(seen_edges)
         self.assertTrue(all(edge in {2, 3} for edge in seen_edges))
+
+    def test_downstream_single_side_repair_keeps_failed_edge_in_scope(self) -> None:
+        survey_cfg = USVSurveyConfig(alpha_v=1.0, alpha_w=1.0, swath_width_b=1.0, window_length_l=2.0)
+        fusion_cfg = FusionPlanConfig(
+            transfer_mode="cbf_mpc_guided",
+            obstacle_avoidance=False,
+            strict_failed_edge_only_repair=True,
+            strict_repair_beam_width=2,
+        )
+        caches = _PlannerCaches(pattern_cache={}, connector_cache={}, dynamic_eval_cache={}, cbf_connector_cache={})
+
+        def _pattern(cell_id: int, pattern_id: int) -> CandidatePattern:
+            x = float(cell_id + pattern_id * 0.1)
+            return CandidatePattern(
+                cell_id=cell_id,
+                pattern_id=pattern_id,
+                scan_heading=0.0,
+                entry_point=np.array([x, 0.0], dtype=float),
+                exit_point=np.array([x, 1.0], dtype=float),
+                entry_heading=0.0,
+                exit_heading=0.0,
+                coverage_path=np.array([[x, 0.0], [x, 1.0]], dtype=float),
+                coverage_cost=0.0,
+                turn_count=0,
+            )
+
+        patterns = [_pattern(i, 0) for i in range(4)]
+        pattern_lists = [
+            [patterns[0]],
+            [patterns[1]],
+            [patterns[2]],
+            [patterns[3], _pattern(3, 9)],
+        ]
+        seen_edges: list[int] = []
+
+        def _fake_edge_transfer(*args, **kwargs):
+            seen_edges.append(int(args[1]))
+            validation = TransferValidationResult(
+                feasible=True,
+                path_length_m=1.0,
+                completion_time_s=1.0,
+                reached_goal=True,
+                terminal_position_error_m=0.0,
+                terminal_heading_error_rad=0.0,
+            )
+            return _TransferSelection(
+                feasible=True,
+                path=np.array([[0.0, 0.0], [1.0, 0.0]], dtype=float),
+                geom_length_m=1.0,
+                validation=validation,
+                source="mock",
+                guide_source="mock",
+            )
+
+        with patch("paper1.paper2_mvp_planner._edge_transfer_for_index", side_effect=_fake_edge_transfer):
+            repaired = _single_side_repair(
+                patterns,
+                pattern_lists,
+                2,
+                modify_side="downstream_1",
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+                caches=caches,
+                start_point=None,
+                start_heading=None,
+                obstacles=None,
+                avoidance_config=None,
+                planning_bounds=None,
+                transfer_eval_mode="strict",
+            )
+
+        self.assertIsNotNone(repaired)
+        self.assertTrue(seen_edges)
+        self.assertEqual(set(seen_edges), {2, 3})
 
 
 if __name__ == "__main__":

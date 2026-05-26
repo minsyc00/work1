@@ -1,0 +1,3 @@
+Timeout (0:03:00)!
+Thread 0x00003e80 (most recent call first):
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py"

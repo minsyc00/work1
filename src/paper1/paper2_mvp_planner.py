@@ -22,6 +22,7 @@ from .obstacle_avoidance import (
     compute_bounds_from_points,
     obstacles_to_polygons,
     path_clearance_report,
+    segment_collides_inflated,
 )
 from .paper2_candidate_patterns import CandidatePattern, generate_candidate_patterns_mvp
 from .paper2_ordering import (
@@ -80,12 +81,18 @@ class _PlannerCaches:
     obstacle_query_caches: Dict[tuple[object, ...], ObstacleQueryCache] = field(default_factory=dict)
     repair_shortlist_cache: Dict[tuple[object, ...], List[CandidatePattern]] = field(default_factory=dict)
     repair_edge_subset_cache: Dict[tuple[object, ...], tuple[bool, float, float]] = field(default_factory=dict)
+    edge_profile_cache: Dict[tuple[object, ...], _EdgeSearchProfile] = field(default_factory=dict)
+    clearance_report_cache: Dict[tuple[object, ...], PathClearanceReport] = field(default_factory=dict)
+    edge_transfer_selection_cache: Dict[tuple[object, ...], _TransferSelection] = field(default_factory=dict)
     transfer_cache_hits: int = 0
     dynamic_eval_cache_hits: int = 0
     strict_eval_cache_hits: int = 0
     cbf_cache_hits: int = 0
     repair_shortlist_cache_hits: int = 0
     repair_edge_subset_cache_hits: int = 0
+    edge_profile_cache_hits: int = 0
+    clearance_report_cache_hits: int = 0
+    edge_transfer_selection_cache_hits: int = 0
     runtime_stats: _PlannerRuntimeStats = field(default_factory=_PlannerRuntimeStats)
 
 
@@ -496,6 +503,11 @@ def _strict_repair_target_indices(
         indices = {edge_idx}
         if edge_idx > 0:
             indices.add(edge_idx - 1)
+        downstream_cells = max(0, int(getattr(fusion_cfg, "strict_failed_edge_downstream_cells", 0)))
+        for offset in range(1, downstream_cells + 1):
+            down_idx = edge_idx + offset
+            if down_idx < num_patterns:
+                indices.add(down_idx)
         return sorted(indices)
     return _local_repair_indices(
         num_patterns,
@@ -593,9 +605,207 @@ def _aggregate_obstacle_cache_hits(caches: _PlannerCaches) -> tuple[int, int]:
     return int(occupancy_hits), int(los_hits)
 
 
+def _rounded_point_key(point: np.ndarray) -> tuple[int, int]:
+    p = np.asarray(point, dtype=float).reshape(2)
+    return int(round(float(p[0]) * 1e6)), int(round(float(p[1]) * 1e6))
+
+
+def _rounded_heading_key(heading: Optional[float]) -> object:
+    return None if heading is None else int(round(float(heading) * 1e6))
+
+
+def _path_signature(points: np.ndarray) -> tuple[int, ...]:
+    pts = np.asarray(points, dtype=float).reshape(-1, 2)
+    return tuple(int(round(float(v) * 1e6)) for v in pts.reshape(-1))
+
+
+def _clearance_report_cache_key(
+    path: np.ndarray,
+    *,
+    avoidance_config: Optional[AvoidanceConfig],
+) -> tuple[object, ...]:
+    cfg = avoidance_config or AvoidanceConfig()
+    return (
+        _path_signature(path),
+        int(round(float(cfg.inflation) * 1e6)),
+        int(round(float(cfg.sample_ds) * 1e6)),
+    )
+
+
+def _edge_profile_cache_key(
+    prev_point: np.ndarray,
+    prev_heading: Optional[float],
+    next_point: np.ndarray,
+    next_heading: Optional[float],
+) -> tuple[object, ...]:
+    return (
+        _rounded_point_key(prev_point),
+        _rounded_heading_key(prev_heading),
+        _rounded_point_key(next_point),
+        _rounded_heading_key(next_heading),
+    )
+
+
+def _planning_bounds_key(
+    planning_bounds: Optional[tuple[float, float, float, float]],
+) -> object:
+    if planning_bounds is None:
+        return None
+    return tuple(int(round(float(v) * 1e6)) for v in planning_bounds)
+
+
+def _edge_transfer_selection_cache_key(
+    patterns: Sequence[CandidatePattern],
+    idx: int,
+    *,
+    survey_cfg: USVSurveyConfig,
+    fusion_cfg: FusionPlanConfig,
+    start_point: Optional[np.ndarray],
+    start_heading: Optional[float],
+    avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
+    dynamic_validation_enabled: bool,
+    transfer_eval_mode: TransferEvalMode,
+) -> tuple[object, ...]:
+    edge_idx = int(idx)
+    if edge_idx == 0:
+        context = (
+            None,
+            _pattern_identity(patterns[edge_idx]),
+            None if start_point is None else _rounded_point_key(start_point),
+            _rounded_heading_key(start_heading),
+        )
+    else:
+        context = (
+            _pattern_identity(patterns[edge_idx - 1]),
+            _pattern_identity(patterns[edge_idx]),
+        )
+    return (
+        edge_idx,
+        context,
+        str(fusion_cfg.transfer_mode),
+        int(round(float(survey_cfg.resolved_turn_radius()) * 1e6)),
+        _planning_bounds_key(planning_bounds),
+        avoidance_config or AvoidanceConfig(),
+        bool(dynamic_validation_enabled),
+        str(transfer_eval_mode),
+    )
+
+
 def _strict_repair_prefilter_count(fusion_cfg: FusionPlanConfig, shortlist_k: int) -> int:
     mult = max(1, int(getattr(fusion_cfg, "strict_repair_surrogate_prefilter_multiplier", 2)))
     return max(1, int(shortlist_k)) * mult
+
+
+def _repair_surrogate_edge_score(
+    prev_point: np.ndarray,
+    prev_heading: Optional[float],
+    next_point: np.ndarray,
+    next_heading: Optional[float],
+    *,
+    survey_cfg: USVSurveyConfig,
+    fusion_cfg: FusionPlanConfig,
+    caches: _PlannerCaches,
+    obstacles: Optional[Sequence[object]],
+    avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
+) -> tuple[float, float]:
+    profile = _edge_search_profile(
+        prev_point,
+        prev_heading,
+        next_point,
+        next_heading,
+        survey_cfg=survey_cfg,
+        fusion_cfg=fusion_cfg,
+        caches=caches,
+        obstacles=obstacles,
+        avoidance_config=avoidance_config,
+        planning_bounds=planning_bounds,
+    )
+    turn_radius = max(float(survey_cfg.resolved_turn_radius()), 1e-6)
+    score = float(profile.distance_m)
+    score += 0.35 * turn_radius * min(float(profile.heading_delta_rad), np.pi) / np.pi
+    if profile.short_turn:
+        score += 0.75 * turn_radius
+    if profile.straight_blocked:
+        score += 4.0 * turn_radius
+    if profile.likely_bottleneck:
+        score += 1.0 * turn_radius
+    return float(score), float(profile.distance_m)
+
+
+def _repair_surrogate_candidate_score(
+    patterns: Sequence[CandidatePattern],
+    idx: int,
+    cand: CandidatePattern,
+    *,
+    survey_cfg: USVSurveyConfig,
+    fusion_cfg: FusionPlanConfig,
+    caches: _PlannerCaches,
+    start_point: Optional[np.ndarray],
+    start_heading: Optional[float],
+    obstacles: Optional[Sequence[object]],
+    avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
+    edge_indices: Optional[Set[int]],
+) -> tuple[float, float]:
+    score_total = float(cand.coverage_cost)
+    geom_total = 0.0
+
+    def _edge_is_relevant(edge_idx: int) -> bool:
+        return edge_indices is None or int(edge_idx) in edge_indices
+
+    if idx == 0:
+        if start_point is not None and _edge_is_relevant(0):
+            edge_score, edge_geom = _repair_surrogate_edge_score(
+                np.asarray(start_point, dtype=float).reshape(2),
+                start_heading,
+                cand.entry_point,
+                cand.entry_heading,
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+                caches=caches,
+                obstacles=obstacles,
+                avoidance_config=avoidance_config,
+                planning_bounds=planning_bounds,
+            )
+            score_total += edge_score
+            geom_total += edge_geom
+    elif _edge_is_relevant(idx):
+        prev = patterns[idx - 1]
+        edge_score, edge_geom = _repair_surrogate_edge_score(
+            prev.exit_point,
+            prev.exit_heading,
+            cand.entry_point,
+            cand.entry_heading,
+            survey_cfg=survey_cfg,
+            fusion_cfg=fusion_cfg,
+            caches=caches,
+            obstacles=obstacles,
+            avoidance_config=avoidance_config,
+            planning_bounds=planning_bounds,
+        )
+        score_total += edge_score
+        geom_total += edge_geom
+
+    if idx + 1 < len(patterns) and _edge_is_relevant(idx + 1):
+        nxt = patterns[idx + 1]
+        edge_score, edge_geom = _repair_surrogate_edge_score(
+            cand.exit_point,
+            cand.exit_heading,
+            nxt.entry_point,
+            nxt.entry_heading,
+            survey_cfg=survey_cfg,
+            fusion_cfg=fusion_cfg,
+            caches=caches,
+            obstacles=obstacles,
+            avoidance_config=avoidance_config,
+            planning_bounds=planning_bounds,
+        )
+        score_total += edge_score
+        geom_total += edge_geom
+
+    return float(score_total), float(geom_total)
 
 
 def _evaluate_edge_subset(
@@ -939,6 +1149,9 @@ def _assemble_tour_dp(
             "los_cache_hits": int(los_cache_hits),
             "repair_shortlist_cache_hits": int(caches.repair_shortlist_cache_hits),
             "repair_edge_subset_cache_hits": int(caches.repair_edge_subset_cache_hits),
+            "edge_profile_cache_hits": int(caches.edge_profile_cache_hits),
+            "clearance_report_cache_hits": int(caches.clearance_report_cache_hits),
+            "edge_transfer_selection_cache_hits": int(caches.edge_transfer_selection_cache_hits),
             "repair_surrogate_prefilter_count": int(caches.runtime_stats.repair_surrogate_prefilter_count),
             "repair_mode": str(repair_summary["repair_mode"]),
             "repair_edge_index": repair_summary["repair_edge_index"],
@@ -1429,9 +1642,21 @@ def _local_candidate_shortlist(
     if shortlist_mode == "strict":
         surrogate_scored: List[tuple[tuple[float, ...], CandidatePattern]] = []
         for cand in candidate_pool:
-            scored_item = _trial_score(cand, eval_mode="surrogate")
-            if scored_item is not None:
-                surrogate_scored.append(scored_item)
+            surrogate_cost, surrogate_geom = _repair_surrogate_candidate_score(
+                patterns,
+                idx,
+                cand,
+                survey_cfg=survey_cfg,
+                fusion_cfg=fusion_cfg,
+                caches=caches,
+                start_point=start_point,
+                start_heading=start_heading,
+                obstacles=obstacles,
+                avoidance_config=avoidance_config,
+                planning_bounds=planning_bounds,
+                edge_indices=relevant_edges,
+            )
+            surrogate_scored.append(((float(surrogate_cost), float(surrogate_geom)), cand))
         surrogate_scored.sort(key=lambda item: item[0])
         prefilter_count = min(
             len(surrogate_scored),
@@ -1552,7 +1777,7 @@ def _single_side_repair(
     pattern_lists: Sequence[Sequence[CandidatePattern]],
     failed_edge_index: int,
     *,
-    modify_side: Literal["left", "right"],
+    modify_side: str,
     survey_cfg: USVSurveyConfig,
     fusion_cfg: FusionPlanConfig,
     caches: _PlannerCaches,
@@ -1565,11 +1790,31 @@ def _single_side_repair(
 ) -> Optional[List[CandidatePattern]]:
     if not patterns:
         return None
-    target_idx = int(failed_edge_index) if str(modify_side) == "right" else int(failed_edge_index) - 1
+    side = str(modify_side)
+    if side == "right":
+        target_idx = int(failed_edge_index)
+    elif side == "left":
+        target_idx = int(failed_edge_index) - 1
+    elif side.startswith("downstream"):
+        parts = side.split("_", 1)
+        offset = 1
+        if len(parts) == 2:
+            try:
+                offset = max(1, int(parts[1]))
+            except ValueError:
+                offset = 1
+        target_idx = int(failed_edge_index) + offset
+    else:
+        return None
     if target_idx < 0 or target_idx >= len(patterns):
         return None
     shortlist_k = _strict_repair_beam_width(fusion_cfg)
-    affected_edges = _affected_edges_for_pattern_indices(len(patterns), [target_idx])
+    affected_pattern_indices = [target_idx]
+    if side.startswith("downstream"):
+        # Downstream retries are meant to rescue the failed edge by adjusting the
+        # next cell as well, so they must keep the original failed edge in scope.
+        affected_pattern_indices.append(int(failed_edge_index))
+    affected_edges = _affected_edges_for_pattern_indices(len(patterns), affected_pattern_indices)
     candidate_pool = _local_candidate_shortlist(
         patterns,
         pattern_lists,
@@ -1673,7 +1918,11 @@ def _repair_patterns_with_dynamic_validation(
             and failed_edge_index is not None
             and bool(fusion_cfg.strict_single_side_repair_first)
         ):
-            for side in ("right", "left"):
+            side_order: List[str] = ["right", "left"]
+            if bool(getattr(fusion_cfg, "strict_single_side_downstream_first", True)):
+                downstream_cells = max(0, int(getattr(fusion_cfg, "strict_failed_edge_downstream_cells", 0)))
+                side_order.extend(f"downstream_{offset}" for offset in range(1, downstream_cells + 1))
+            for side in side_order:
                 summary_attempts = dict(summary["repair_attempt_counts"])
                 summary_attempts["single_side"] = int(summary_attempts["single_side"]) + 1
                 summary["repair_attempt_counts"] = summary_attempts
@@ -2108,9 +2357,16 @@ def _edge_search_profile(
     *,
     survey_cfg: USVSurveyConfig,
     fusion_cfg: FusionPlanConfig,
+    caches: _PlannerCaches,
     obstacles: Optional[Sequence[object]],
     avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
 ) -> _EdgeSearchProfile:
+    cache_key = _edge_profile_cache_key(prev_point, prev_heading, next_point, next_heading)
+    cached = caches.edge_profile_cache.get(cache_key)
+    if cached is not None:
+        caches.edge_profile_cache_hits += 1
+        return cached
     p0 = np.asarray(prev_point, dtype=float).reshape(2)
     p1 = np.asarray(next_point, dtype=float).reshape(2)
     distance_m = float(np.linalg.norm(p1 - p0))
@@ -2129,12 +2385,26 @@ def _edge_search_profile(
     straight_blocked = False
     likely_bottleneck = False
     if bool(fusion_cfg.obstacle_avoidance) and obstacles is not None:
-        report = _selection_clearance_report(
-            np.vstack([p0, p1]),
-            obstacles=obstacles,
-            avoidance_config=avoidance_config,
+        cfg = avoidance_config or AvoidanceConfig()
+        obstacle_polys = obstacles_to_polygons(obstacles)
+        query_cache = None
+        if planning_bounds is not None:
+            query_cache = _get_obstacle_query_cache(
+                caches,
+                obstacles=obstacles,
+                bounds=planning_bounds,
+                config=cfg,
+            )
+        straight_blocked = bool(
+            segment_collides_inflated(
+                p0,
+                p1,
+                obstacle_polys,
+                inflation=max(float(cfg.inflation), 0.0),
+                sample_ds=max(float(cfg.sample_ds), 0.1),
+                query_cache=query_cache,
+            )
         )
-        straight_blocked = bool(report.raw_collision or report.inflated_collision)
         turn_radius = float(survey_cfg.resolved_turn_radius())
         likely_bottleneck = bool(
             straight_blocked
@@ -2142,13 +2412,15 @@ def _edge_search_profile(
             and np.isfinite(turn_radius)
             and distance_m >= max(turn_radius, 1e-6)
         )
-    return _EdgeSearchProfile(
+    profile = _EdgeSearchProfile(
         distance_m=distance_m,
         heading_delta_rad=float(heading_delta_rad),
         short_turn=bool(short_turn),
         straight_blocked=bool(straight_blocked),
         likely_bottleneck=bool(likely_bottleneck),
     )
+    caches.edge_profile_cache[cache_key] = profile
+    return profile
 
 
 def _transfer_search_policy(
@@ -2375,6 +2647,7 @@ def _corridor_trim_distance(
 def _refine_corridor_guide(
     guide_path: np.ndarray,
     *,
+    caches: Optional[_PlannerCaches],
     guide_source: str,
     start_point: np.ndarray,
     goal_point: np.ndarray,
@@ -2384,6 +2657,7 @@ def _refine_corridor_guide(
     fusion_cfg: FusionPlanConfig,
     obstacles: Optional[Sequence[object]],
     avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
     orbit_prefix_end_index: Optional[int] = None,
 ) -> Optional[_CorridorRefinementResult]:
     if not bool(fusion_cfg.strict_corridor_refinement_enabled):
@@ -2436,8 +2710,10 @@ def _refine_corridor_guide(
         smoothed = _resample_polyline_local(smoothed, max(float(fusion_cfg.cbf_guide_resample_ds), 1e-3))
         report = _selection_clearance_report(
             smoothed,
+            caches=caches,
             obstacles=obstacles,
             avoidance_config=avoidance_config,
+            planning_bounds=planning_bounds,
         )
         if smoothed.shape[0] >= 2 and not report.raw_collision and not report.inflated_collision:
             centerline_pts = smoothed
@@ -2513,8 +2789,10 @@ def _refine_corridor_guide(
         return None
     report = _selection_clearance_report(
         refined,
+        caches=caches,
         obstacles=obstacles,
         avoidance_config=avoidance_config,
+        planning_bounds=planning_bounds,
     )
     if report.raw_collision or report.inflated_collision:
         return None
@@ -2697,9 +2975,25 @@ def _edge_transfer_for_index(
     dynamic_validation_enabled: bool,
     transfer_eval_mode: TransferEvalMode = "strict",
 ) -> _TransferSelection:
+    cache_key = _edge_transfer_selection_cache_key(
+        patterns,
+        idx,
+        survey_cfg=survey_cfg,
+        fusion_cfg=fusion_cfg,
+        start_point=start_point,
+        start_heading=start_heading,
+        avoidance_config=avoidance_config,
+        planning_bounds=planning_bounds,
+        dynamic_validation_enabled=dynamic_validation_enabled,
+        transfer_eval_mode=transfer_eval_mode,
+    )
+    cached = caches.edge_transfer_selection_cache.get(cache_key)
+    if cached is not None:
+        caches.edge_transfer_selection_cache_hits += 1
+        return cached
     cur = patterns[idx]
     if idx == 0:
-        return _select_start_transition(
+        selection = _select_start_transition(
             start_point,
             start_heading,
             cur,
@@ -2712,19 +3006,22 @@ def _edge_transfer_for_index(
             dynamic_validation_enabled=dynamic_validation_enabled,
             transfer_eval_mode=transfer_eval_mode,
         )
-    prev = patterns[idx - 1]
-    return _select_pattern_transition(
-        prev,
-        cur,
-        survey_cfg=survey_cfg,
-        fusion_cfg=fusion_cfg,
-        caches=caches,
-        obstacles=obstacles,
-        avoidance_config=avoidance_config,
-        planning_bounds=planning_bounds,
-        dynamic_validation_enabled=dynamic_validation_enabled,
-        transfer_eval_mode=transfer_eval_mode,
-    )
+    else:
+        prev = patterns[idx - 1]
+        selection = _select_pattern_transition(
+            prev,
+            cur,
+            survey_cfg=survey_cfg,
+            fusion_cfg=fusion_cfg,
+            caches=caches,
+            obstacles=obstacles,
+            avoidance_config=avoidance_config,
+            planning_bounds=planning_bounds,
+            dynamic_validation_enabled=dynamic_validation_enabled,
+            transfer_eval_mode=transfer_eval_mode,
+        )
+    caches.edge_transfer_selection_cache[cache_key] = selection
+    return selection
 
 
 def _zero_transfer_selection() -> _TransferSelection:
@@ -2941,8 +3238,10 @@ def _select_transfer(
         next_heading,
         survey_cfg=survey_cfg,
         fusion_cfg=fusion_cfg,
+        caches=caches,
         obstacles=obstacles,
         avoidance_config=profile_avoidance_config,
+        planning_bounds=planning_bounds,
     )
     search_policy = _transfer_search_policy(
         requested_transfer_mode,
@@ -2952,7 +3251,11 @@ def _select_transfer(
         fusion_cfg=fusion_cfg,
     )
 
-    def _load_candidates(cfg_override: Optional[AvoidanceConfig]) -> tuple[List[TransferCandidatePath], tuple[object, ...], AvoidanceConfig]:
+    def _load_candidates(
+        cfg_override: Optional[AvoidanceConfig],
+        *,
+        search_policy_override: Optional[TransferSearchPolicy] = None,
+    ) -> tuple[List[TransferCandidatePath], tuple[object, ...], AvoidanceConfig]:
         cfg = cfg_override or avoidance_config or _avoidance_config(survey_cfg, fusion_cfg)
         if eval_mode == "screen":
             cfg = _avoidance_config(survey_cfg, fusion_cfg, stage="screen") if cfg_override is None and avoidance_config is None else replace(
@@ -2968,6 +3271,7 @@ def _select_transfer(
         if eval_mode == "geometry" and candidate_transfer_mode == "se2_hybrid":
             candidate_start_heading = None
             candidate_goal_heading = None
+        active_policy = search_policy if search_policy_override is None else search_policy_override
         transfer_key = _transfer_key(
             p0,
             candidate_start_heading,
@@ -2976,7 +3280,7 @@ def _select_transfer(
             survey_cfg.resolved_turn_radius(),
             candidate_transfer_mode,
             cfg,
-            search_policy,
+            active_policy,
         )
         connector_candidates = caches.connector_cache.get(transfer_key)
         if connector_candidates is None:
@@ -2999,7 +3303,7 @@ def _select_transfer(
                 turn_radius=float(survey_cfg.resolved_turn_radius()),
                 start_heading=candidate_start_heading,
                 goal_heading=candidate_goal_heading,
-                search_policy=search_policy,
+                search_policy=active_policy,
                 short_turn_hint=bool(edge_profile.short_turn),
                 straight_blocked_hint=bool(edge_profile.straight_blocked),
                 query_cache=obstacle_query_cache,
@@ -3013,6 +3317,8 @@ def _select_transfer(
         connector_candidates: Sequence[TransferCandidatePath],
         transfer_key: tuple[object, ...],
         cfg: AvoidanceConfig,
+        *,
+        allow_forced_orbit_retry: bool = True,
     ) -> Optional[_TransferSelection]:
         best: Optional[_TransferSelection] = None
         strict_sources = _strict_allowed_transfer_sources(
@@ -3060,6 +3366,7 @@ def _select_transfer(
             if eval_mode == "strict" and requested_transfer_mode == "cbf_mpc_guided":
                 refined = _refine_corridor_guide(
                     candidate_path,
+                    caches=caches,
                     guide_source=original_source,
                     start_point=p0,
                     goal_point=p1,
@@ -3069,6 +3376,7 @@ def _select_transfer(
                     fusion_cfg=fusion_cfg,
                     obstacles=obstacles,
                     avoidance_config=cfg,
+                    planning_bounds=planning_bounds,
                     orbit_prefix_end_index=orbit_prefix_end_index,
                 )
                 if refined is not None:
@@ -3098,6 +3406,23 @@ def _select_transfer(
                     trust_scale = min(max(float(fusion_cfg.cbf_short_turn_trust_region_scale), 1e-3), 1.0)
                     effective_cbf_cfg = replace(
                         cbf_cfg,
+                        horizon=max(
+                            int(cbf_cfg.horizon),
+                            int(cbf_cfg.horizon + max(0, int(getattr(fusion_cfg, "cbf_short_turn_horizon_bonus", 0)))),
+                        ),
+                        dt=max(
+                            1e-3,
+                            min(float(cbf_cfg.dt), float(cbf_cfg.dt) * max(float(getattr(fusion_cfg, "cbf_short_turn_dt_scale", 1.0)), 1e-3)),
+                        ),
+                        guide_resample_ds=max(
+                            1e-3,
+                            min(
+                                float(cbf_cfg.guide_resample_ds),
+                                float(cbf_cfg.guide_resample_ds)
+                                * max(float(getattr(fusion_cfg, "cbf_short_turn_guide_resample_ds_scale", 1.0)), 1e-3),
+                            ),
+                        ),
+                        a_max=max(float(cbf_cfg.a_max), float(cbf_cfg.a_max) * max(float(getattr(fusion_cfg, "cbf_short_turn_a_max_scale", 1.0)), 1.0)),
                         max_linearization_iters=max(
                             int(cbf_cfg.max_linearization_iters),
                             int(cbf_cfg.max_linearization_iters + fusion_cfg.cbf_short_turn_extra_linearization_iters),
@@ -3107,7 +3432,8 @@ def _select_transfer(
                         trust_region_u=max(float(cbf_cfg.trust_region_u) * trust_scale, 1e-3),
                         terminal_heading_weight=max(
                             float(cbf_cfg.terminal_heading_weight),
-                            1.5 * float(cbf_cfg.terminal_heading_weight),
+                            float(getattr(fusion_cfg, "cbf_short_turn_terminal_heading_weight_scale", 1.5))
+                            * float(cbf_cfg.terminal_heading_weight),
                         ),
                     )
                 cbf_key = transfer_key + (
@@ -3216,8 +3542,10 @@ def _select_transfer(
             if strict_sources is not None:
                 report = _selection_clearance_report(
                     candidate_path,
+                    caches=caches,
                     obstacles=obstacles,
                     avoidance_config=cfg,
+                    planning_bounds=planning_bounds,
                 )
                 if report.raw_collision or report.inflated_collision:
                     continue
@@ -3256,6 +3584,59 @@ def _select_transfer(
                 best = selection
         if best is not None:
             return best
+        if (
+            allow_forced_orbit_retry
+            and eval_mode == "strict"
+            and requested_transfer_mode == "cbf_mpc_guided"
+            and bool(getattr(fusion_cfg, "strict_orbit_retry_on_dynamic_failure", True))
+            and bool(fusion_cfg.orbit_reorientation_enabled)
+            and not any(_is_orbit_source(str(candidate.source)) for candidate in connector_candidates)
+            and (
+                bool(edge_profile.short_turn)
+                or bool(blocked_short_turn)
+                or "cbf_infeasible" in failure_flags
+                or "sixdof_infeasible" in failure_flags
+            )
+        ):
+            forced_orbit_policy = TransferSearchPolicy(
+                family_order=("orbit",),
+                early_stop=False,
+                max_candidates_per_family=max(
+                    1,
+                    int(getattr(fusion_cfg, "strict_orbit_retry_candidate_limit", max(int(fusion_cfg.orbit_candidate_limit), 1))),
+                ),
+                allow_portal=False,
+                allow_astar=False,
+                allow_orbit=True,
+                orbit_requires_failure=False,
+                orbit_short_turn_only=False,
+            )
+            forced_orbit_cfg = replace(
+                cfg,
+                orbit_max_sweep_rad=max(float(cfg.orbit_max_sweep_rad), 2.0 * np.pi),
+                orbit_max_trials_per_direction=max(
+                    int(getattr(cfg, "orbit_max_trials_per_direction", 1)),
+                    int(getattr(fusion_cfg, "strict_orbit_retry_trials_per_direction", 2)),
+                ),
+                orbit_candidate_limit=max(
+                    int(cfg.orbit_candidate_limit),
+                    int(getattr(fusion_cfg, "strict_orbit_retry_candidate_limit", max(int(cfg.orbit_candidate_limit), 1))),
+                ),
+            )
+            orbit_candidates, orbit_transfer_key, orbit_cfg = _load_candidates(
+                forced_orbit_cfg,
+                search_policy_override=forced_orbit_policy,
+            )
+            orbit_candidates = [candidate for candidate in orbit_candidates if _is_orbit_source(str(candidate.source))]
+            if orbit_candidates:
+                orbit_best = _pick_best(
+                    orbit_candidates,
+                    orbit_transfer_key,
+                    orbit_cfg,
+                    allow_forced_orbit_retry=False,
+                )
+                if orbit_best is not None and orbit_best.feasible:
+                    return orbit_best
         if eval_mode != "strict":
             return None
         if "sixdof_infeasible" in failure_flags:
@@ -3599,16 +3980,36 @@ def _strict_allowed_transfer_sources(
 def _selection_clearance_report(
     path: np.ndarray,
     *,
+    caches: Optional[_PlannerCaches] = None,
     obstacles: Optional[Sequence[object]],
     avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]] = None,
 ) -> PathClearanceReport:
     cfg = avoidance_config or AvoidanceConfig()
-    return path_clearance_report(
+    cache_key = _clearance_report_cache_key(path, avoidance_config=cfg)
+    if caches is not None:
+        cached = caches.clearance_report_cache.get(cache_key)
+        if cached is not None:
+            caches.clearance_report_cache_hits += 1
+            return cached
+    query_cache = None
+    if caches is not None and planning_bounds is not None and obstacles is not None:
+        query_cache = _get_obstacle_query_cache(
+            caches,
+            obstacles=obstacles,
+            bounds=planning_bounds,
+            config=cfg,
+        )
+    report = path_clearance_report(
         path,
         obstacles,
         inflation=float(cfg.inflation),
         sample_ds=float(cfg.sample_ds),
+        query_cache=query_cache,
     )
+    if caches is not None:
+        caches.clearance_report_cache[cache_key] = report
+    return report
 
 
 def _transfer_diagnostic_entry(

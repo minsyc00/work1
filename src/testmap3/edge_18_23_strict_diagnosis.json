@@ -1,0 +1,1067 @@
+{
+  "map": "D:\\code\\work1\\src\\testmap3\\map_L80_n3_poly_r2_b2_l4_seed0.json",
+  "elapsed_s": 270.5699896812439,
+  "exception": {
+    "type": "RuntimeError",
+    "message": "Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1020, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1005, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 2094, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 340, in optimize_partition_paths_mvp\n    solution = _assemble_tour_dp(\n               ^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1071, in _assemble_tour_dp\n    transfer_paths, transfer_selections, transfer_cost, transfer_relaxed, transfer_diag, clearance_summary = _finalize_selected_patterns(\n                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 1005, in _finalize_selected_patterns\n    return _build_transfer_plan_for_patterns(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 2094, in _build_transfer_plan_for_patterns\n    raise _StrictTransferFailure(edge_index=idx, from_cell=from_cell, to_cell=to_cell)\npaper1.paper2_mvp_planner._StrictTransferFailure: No strict dynamically feasible connector found for edge 18->23.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 202, in <module>\n  File \"D:\\code\\work1\\src\\paper1\\metrics.py\", line 243, in run_and_measure_one_case\n    plans = optimize_partition_paths_mvp(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\code\\work1\\src\\paper1\\paper2_mvp_planner.py\", line 352, in optimize_partition_paths_mvp\n    raise RuntimeError(\nRuntimeError: Single-USV MVP planning failed for sid=0, cell_order=[18, 23, 31, 29, 27, 25, 22, 19, 20, 21, 24, 26, 28, 30]: No strict dynamically feasible connector found for edge 18->23.\n"
+  },
+  "repair_calls": [
+    {
+      "failed_edge_index": 1,
+      "target_indices": [
+        0,
+        1
+      ],
+      "transfer_eval_mode": "strict"
+    }
+  ],
+  "edge_records": [
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            76.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            77.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            78.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            37.0
+          ],
+          "next_point": [
+            76.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            36.0
+          ],
+          "next_point": [
+            76.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            37.0
+          ],
+          "next_point": [
+            77.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            37.0
+          ],
+          "next_point": [
+            78.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            36.0
+          ],
+          "next_point": [
+            77.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        },
+        {
+          "prev_point": [
+            79.0,
+            36.0
+          ],
+          "next_point": [
+            78.0,
+            53.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 0.0043853982622310515,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 1,
+          "candidate_sources": [
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [],
+          "selection_result": {
+            "feasible": false,
+            "source": "infeasible",
+            "guide_source": "none",
+            "solver_status": "strict_cbf_infeasible",
+            "geom_length_m": Infinity,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": false,
+              "completion_time_s": Infinity,
+              "reached_goal": false,
+              "terminal_position_error_m": Infinity,
+              "terminal_heading_error_rad": Infinity
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            75.0,
+            54.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 2,
+          "candidate_sources": [
+            "direct_dubins",
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 71,
+              "feasible": true,
+              "reached_goal": true,
+              "completion_time_s": 32.9000000000002,
+              "terminal_position_error_m": 0.4687100898839228,
+              "terminal_heading_error_rad": 0.00824973526627737
+            }
+          ],
+          "selection_result": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "geom_length_m": 16.932988093511668,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": true,
+              "completion_time_s": 32.9000000000002,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.4687100898839228,
+              "terminal_heading_error_rad": 0.00824973526627737
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 16.932988093511668,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 32.9000000000002,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.4687100898839228,
+          "terminal_heading_error_rad": 0.00824973526627737
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 49,
+        "variant_kind": "flip_first"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            75.0,
+            52.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 2,
+          "candidate_sources": [
+            "direct_dubins",
+            "astar_raw"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "astar_raw",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 64,
+              "feasible": true,
+              "reached_goal": true,
+              "completion_time_s": 28.700000000000138,
+              "terminal_position_error_m": 0.49924775816350203,
+              "terminal_heading_error_rad": 0.010827530360002058
+            }
+          ],
+          "selection_result": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "geom_length_m": 15.046241341548571,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": true,
+              "completion_time_s": 28.700000000000138,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.49924775816350203,
+              "terminal_heading_error_rad": 0.010827530360002058
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 15.046241341548571,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 28.700000000000138,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.49924775816350203,
+          "terminal_heading_error_rad": 0.010827530360002058
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 33,
+        "variant_kind": "flip_first"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            79.0,
+            52.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 2,
+          "candidate_sources": [
+            "direct_dubins",
+            "se2_hybrid"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 57,
+              "feasible": true,
+              "reached_goal": true,
+              "completion_time_s": 26.500000000000107,
+              "terminal_position_error_m": 0.48473098505730405,
+              "terminal_heading_error_rad": 0.0
+            }
+          ],
+          "selection_result": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "geom_length_m": 14.0,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": true,
+              "completion_time_s": 26.500000000000107,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.48473098505730405,
+              "terminal_heading_error_rad": 0.0
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 14.0,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 26.500000000000107,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.48473098505730405,
+          "terminal_heading_error_rad": 0.0
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 32,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [
+        {
+          "prev_point": [
+            79.0,
+            38.0
+          ],
+          "next_point": [
+            79.0,
+            54.0
+          ],
+          "prev_heading": 1.5707963267948966,
+          "next_heading": 1.5707963267948966,
+          "transfer_eval_mode": "strict",
+          "dynamic_validation_enabled": true,
+          "candidate_count": 2,
+          "candidate_sources": [
+            "direct_dubins",
+            "se2_hybrid"
+          ],
+          "cbf_attempts": [
+            {
+              "guide_source": "se2_hybrid",
+              "feasible": false,
+              "solver_status": "cvxpy_missing",
+              "final_source": "infeasible",
+              "qp_solves": 0,
+              "max_slack": Infinity
+            }
+          ],
+          "validation_attempts": [
+            {
+              "num_points": 65,
+              "feasible": true,
+              "reached_goal": true,
+              "completion_time_s": 30.600000000000165,
+              "terminal_position_error_m": 0.46846468479017034,
+              "terminal_heading_error_rad": 0.0
+            }
+          ],
+          "selection_result": {
+            "feasible": true,
+            "source": "direct_dubins",
+            "guide_source": "direct_dubins",
+            "solver_status": "direct_fast_path",
+            "geom_length_m": 16.0,
+            "orbit_used": false,
+            "portal_used": false,
+            "validation": {
+              "feasible": true,
+              "completion_time_s": 30.600000000000165,
+              "reached_goal": true,
+              "terminal_position_error_m": 0.46846468479017034,
+              "terminal_heading_error_rad": 0.0
+            }
+          }
+        }
+      ],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 16.0,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 30.600000000000165,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.46846468479017034,
+          "terminal_heading_error_rad": 0.0
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 48,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 16.932988093511668,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 32.9000000000002,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.4687100898839228,
+          "terminal_heading_error_rad": 0.00824973526627737
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 49,
+        "variant_kind": "flip_first"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 15.046241341548571,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 28.700000000000138,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.49924775816350203,
+          "terminal_heading_error_rad": 0.010827530360002058
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 33,
+        "variant_kind": "flip_first"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 14.0,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 26.500000000000107,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.48473098505730405,
+          "terminal_heading_error_rad": 0.0
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 32,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": true,
+        "source": "direct_dubins",
+        "guide_source": "direct_dubins",
+        "solver_status": "direct_fast_path",
+        "geom_length_m": 16.0,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": true,
+          "completion_time_s": 30.600000000000165,
+          "reached_goal": true,
+          "terminal_position_error_m": 0.46846468479017034,
+          "terminal_heading_error_rad": 0.0
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    },
+    {
+      "edge_idx": 1,
+      "from_cell": 18,
+      "to_cell": 23,
+      "from_pattern": {
+        "pattern_id": 7,
+        "variant_kind": "base"
+      },
+      "to_pattern": {
+        "pattern_id": 0,
+        "variant_kind": "base"
+      },
+      "transfer_eval_mode": "strict",
+      "dynamic_validation_enabled": true,
+      "select_calls": [],
+      "edge_transfer_result": {
+        "feasible": false,
+        "source": "infeasible",
+        "guide_source": "none",
+        "solver_status": "infeasible",
+        "geom_length_m": Infinity,
+        "orbit_used": false,
+        "portal_used": false,
+        "validation": {
+          "feasible": false,
+          "completion_time_s": Infinity,
+          "reached_goal": false,
+          "terminal_position_error_m": Infinity,
+          "terminal_heading_error_rad": Infinity
+        }
+      }
+    }
+  ]
+}

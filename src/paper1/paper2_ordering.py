@@ -9,9 +9,9 @@ from .fusion_config import FusionPlanConfig, USVSurveyConfig
 from .obstacle_avoidance import (
     AvoidanceConfig,
     ObstacleQueryCache,
-    build_obstacle_avoiding_transfer,
     build_obstacle_query_cache,
-    build_transfer_candidates,
+    obstacles_to_polygons,
+    segment_collides_inflated,
 )
 from .polygon_cells import ConvexCell
 
@@ -159,6 +159,7 @@ def _macro_order_cost(
     obstacle_query_cache: Optional[ObstacleQueryCache],
 ) -> float:
     by_id: Dict[int, ConvexCell] = {int(c.id): c for c in cells}
+    obstacle_polys = obstacles_to_polygons(obstacles) if obstacles else []
     sample_ds = max(0.25 * survey_cfg.effective_swath_width(), 0.1)
     turn_radius = float(survey_cfg.resolved_turn_radius())
     total = 0.0
@@ -184,6 +185,8 @@ def _macro_order_cost(
                 transfer_cache=transfer_cache,
                 strict_dynamic_connectors=bool(fusion_cfg.strict_dynamic_connectors),
                 obstacle_query_cache=obstacle_query_cache,
+                obstacle_polys=obstacle_polys,
+                fusion_cfg=fusion_cfg,
             )
         prev = cur
     return float(total)
@@ -205,6 +208,8 @@ def _transfer_length(
     transfer_cache: Optional[Dict[tuple[object, ...], float]] = None,
     strict_dynamic_connectors: bool = False,
     obstacle_query_cache: Optional[ObstacleQueryCache] = None,
+    obstacle_polys: Optional[Sequence[object]] = None,
+    fusion_cfg: Optional[FusionPlanConfig] = None,
 ) -> float:
     p0 = np.asarray(a, dtype=float).reshape(2)
     p1 = np.asarray(b, dtype=float).reshape(2)
@@ -220,88 +225,74 @@ def _transfer_length(
     )
     if transfer_cache is not None and key in transfer_cache:
         return float(transfer_cache[key])
-    strict_sources = None
-    mode_for_cost = "se2_hybrid" if transfer_mode == "cbf_mpc_guided" else transfer_mode
-    if strict_dynamic_connectors:
-        if mode_for_cost == "se2_hybrid":
-            strict_sources = {"direct_dubins", "se2_hybrid", "portal_se2_hybrid", "portal_astar_raw"}
-        elif mode_for_cost == "dubins":
-            strict_sources = {"direct_dubins"}
-
-    if mode_for_cost == "se2_hybrid":
-        if planning_bounds is None:
-            length = float("inf")
-        else:
-            cfg = avoidance_config or AvoidanceConfig()
-            candidates = build_transfer_candidates(
-                p0,
-                p1,
-                obstacles=obstacles if avoidance_enabled else None,
-                bounds=planning_bounds,
-                config=cfg,
-                transfer_mode=mode_for_cost,
-                turn_radius=turn_radius,
-                start_heading=ha,
-                goal_heading=hb,
-                query_cache=obstacle_query_cache,
-            )
-            if not candidates:
-                length = float("inf")
-            else:
-                filtered = [
-                    c
-                    for c in candidates
-                    if strict_sources is None or c.source in strict_sources
-                ]
-                if not filtered:
-                    length = float("inf")
-                else:
-                    length = min(
-                        float(np.sum(np.linalg.norm(np.diff(np.asarray(c.path, dtype=float), axis=0), axis=1)))
-                        for c in filtered
-                    )
-    else:
-        if avoidance_enabled and obstacles and avoidance_config is not None and planning_bounds is not None:
-            pts = build_obstacle_avoiding_transfer(
-                p0,
-                p1,
-                obstacles=obstacles,
-                bounds=planning_bounds,
-                config=avoidance_config,
-                transfer_mode=mode_for_cost,
-                turn_radius=turn_radius,
-                start_heading=ha,
-                goal_heading=hb,
-                query_cache=obstacle_query_cache,
-            )
-        elif mode_for_cost != "dubins" or not np.isfinite(turn_radius):
-            pts = np.vstack([p0, p1])
-        else:
-            candidates = build_transfer_candidates(
-                p0,
-                p1,
-                obstacles=None,
-                bounds=(min(p0[0], p1[0]) - 1.0, max(p0[0], p1[0]) + 1.0, min(p0[1], p1[1]) - 1.0, max(p0[1], p1[1]) + 1.0),
-                config=AvoidanceConfig(
-                    inflation=0.0,
-                    grid_resolution=max(sample_ds, 0.25),
-                    sample_ds=sample_ds,
-                    bounds_padding=0.0,
-                ),
-                transfer_mode="dubins",
-                turn_radius=turn_radius,
-                start_heading=ha,
-                goal_heading=hb,
-                query_cache=obstacle_query_cache,
-            )
-            pts = np.asarray(candidates[0].path, dtype=float) if candidates else np.zeros((0, 2), dtype=float)
-        if pts.shape[0] < 2:
-            length = 0.0
-        else:
-            length = float(np.sum(np.linalg.norm(np.diff(pts, axis=0), axis=1)))
+    length = _macro_transfer_surrogate_cost(
+        p0,
+        p1,
+        turn_radius=turn_radius,
+        sample_ds=sample_ds,
+        obstacles=obstacle_polys,
+        avoidance_enabled=avoidance_enabled,
+        avoidance_config=avoidance_config,
+        planning_bounds=planning_bounds,
+        obstacle_query_cache=obstacle_query_cache,
+        fusion_cfg=fusion_cfg,
+        strict_dynamic_connectors=strict_dynamic_connectors,
+    )
     if transfer_cache is not None:
         transfer_cache[key] = length
     return length
+
+
+def _macro_transfer_surrogate_cost(
+    p0: np.ndarray,
+    p1: np.ndarray,
+    *,
+    turn_radius: float,
+    sample_ds: float,
+    obstacles: Optional[Sequence[object]],
+    avoidance_enabled: bool,
+    avoidance_config: Optional[AvoidanceConfig],
+    planning_bounds: Optional[tuple[float, float, float, float]],
+    obstacle_query_cache: Optional[ObstacleQueryCache],
+    fusion_cfg: Optional[FusionPlanConfig],
+    strict_dynamic_connectors: bool,
+) -> float:
+    geom = float(np.linalg.norm(np.asarray(p1, dtype=float) - np.asarray(p0, dtype=float)))
+    if geom <= 1e-9:
+        return 0.0
+    cost = float(geom)
+    if planning_bounds is not None:
+        xmin, xmax, ymin, ymax = (float(v) for v in planning_bounds)
+        if not (
+            xmin <= float(p0[0]) <= xmax
+            and ymin <= float(p0[1]) <= ymax
+            and xmin <= float(p1[0]) <= xmax
+            and ymin <= float(p1[1]) <= ymax
+        ):
+            return float("inf")
+    if not avoidance_enabled or not obstacles:
+        return cost
+    cfg = avoidance_config or AvoidanceConfig()
+    inflated_collision = bool(
+        segment_collides_inflated(
+            p0,
+            p1,
+            obstacles,
+            inflation=float(cfg.inflation),
+            sample_ds=max(float(sample_ds), float(cfg.sample_ds), 0.1),
+            query_cache=obstacle_query_cache,
+        )
+    )
+    if not inflated_collision:
+        return cost
+    penalty = max(10.0, 3.0 * geom)
+    if np.isfinite(turn_radius) and turn_radius > 0.0:
+        penalty += 2.0 * float(turn_radius)
+    if strict_dynamic_connectors:
+        penalty += max(5.0, geom)
+    if fusion_cfg is not None and bool(fusion_cfg.obstacle_avoidance):
+        penalty += 2.0
+    return float(cost + penalty)
 
 
 def _build_macro_order_query_cache(

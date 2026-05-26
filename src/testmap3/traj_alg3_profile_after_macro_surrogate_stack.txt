@@ -1,0 +1,24 @@
+Timeout (0:04:00)!
+Thread 0x0000ad70 (most recent call first):
+  File "C:\Users\minsyc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\site-packages\numpy\_core\numeric.py", line ??? in roll
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2207 in _point_polygon_distance
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 690 in point_blocked
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 284 in _segment_collides_geometry
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 728 in segment_collides_inflated
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 601 in path_collides_inflated
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 653 in path_clearance_report
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 3606 in _selection_clearance_report
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2132 in _edge_search_profile
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2937 in _select_transfer
+  File "<stdin>", line 43 in wrapped_fn
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2625 in _evaluate_pairs
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2674 in _select_transition_from_states
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 2593 in _select_pattern_transition
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1241 in _solve_pattern_dp
+  File "<stdin>", line 43 in wrapped_fn
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 1039 in _try_dynamic_pattern_dp
+  File "<stdin>", line 43 in wrapped_fn
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 766 in _assemble_tour_dp
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 333 in optimize_partition_paths_mvp
+  File "D:\code\work1\src\paper1\metrics.py", line 243 in run_and_measure_one_case
+  File "<stdin>", line 96 in <module>
