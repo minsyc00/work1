@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "case_id": 2,
+  "preset_name": "case2_n4_2-6",
+  "k": 3,
+  "seed": 0,
+  "region_size": 10.0,
+  "coverage_model": {
+    "type": "multibeam",
+    "swath_b": 4.0,
+    "overlap_gamma": 0.0,
+    "b_eff": 4.0,
+    "omega_alpha_v": 1.0,
+    "omega_alpha_w": 0.5
+  },
+  "obstacles": [
+    {
+      "x_min": 2.0,
+      "y_min": 4.0,
+      "x_max": 8.0,
+      "y_max": 8.0
+    },
+    {
+      "x_min": 2.0,
+      "y_min": 2.0,
+      "x_max": 4.0,
+      "y_max": 4.0
+    },
+    {
+      "x_min": 6.0,
+      "y_min": 2.0,
+      "x_max": 8.0,
+      "y_max": 4.0
+    },
+    {
+      "x_min": 4.0,
+      "y_min": 2.0,
+      "x_max": 6.0,
+      "y_max": 4.0
+    }
+  ],
+  "subregions": [
+    {
+      "id": 0,
+      "x_min": 0.0,
+      "y_min": 0.0,
+      "x_max": 2.0,
+      "y_max": 10.0,
+      "center": [
+        1.0,
+        5.0
+      ]
+    },
+    {
+      "id": 1,
+      "x_min": 8.0,
+      "y_min": 0.0,
+      "x_max": 10.0,
+      "y_max": 10.0,
+      "center": [
+        9.0,
+        5.0
+      ]
+    },
+    {
+      "id": 2,
+      "x_min": 2.0,
+      "y_min": 0.0,
+      "x_max": 8.0,
+      "y_max": 2.0,
+      "center": [
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "id": 3,
+      "x_min": 2.0,
+      "y_min": 8.0,
+      "x_max": 8.0,
+      "y_max": 10.0,
+      "center": [
+        5.0,
+        9.0
+      ]
+    }
+  ],
+  "graph": {
+    "node_weights": [
+      10.0,
+      10.0,
+      6.0,
+      6.0
+    ],
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "scan_strategy": [
+      "vertical",
+      "vertical",
+      "horizontal",
+      "horizontal"
+    ]
+  },
+  "partition": {
+    "phi": [
+      1,
+      2,
+      0,
+      1
+    ],
+    "subgraph_weights": [
+      6.0,
+      16.0,
+      10.0
+    ],
+    "tree_edges": [
+      [],
+      [
+        [
+          0,
+          3
+        ]
+      ],
+      []
+    ]
+  }
+}

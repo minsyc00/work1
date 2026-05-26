@@ -1,0 +1,34 @@
+{
+  "description": "10x10 region with few rectangular obstacles (side ~1-1.5 m)",
+  "region_size": 10.0,
+  "num_obstacles": 3,
+  "obstacle_min_size": 1.0,
+  "obstacle_max_size": 1.5,
+  "seed": 0,
+  "obstacles": [
+    {
+      "x_min": 2,
+      "y_min": 2,
+      "x_max": 3,
+      "y_max": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "x_min": 5,
+      "y_min": 5,
+      "x_max": 6,
+      "y_max": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "x_min": 6,
+      "y_min": 1,
+      "x_max": 7,
+      "y_max": 2,
+      "width": 1,
+      "height": 1
+    }
+  ]
+}

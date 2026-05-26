@@ -1,0 +1,22 @@
+2026-05-03T18:46:33.549+08:00 INFO [run_start] label=''
+2026-05-03T18:46:33.549+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-05-03T18:46:33.550+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.000
+2026-05-03T18:46:33.550+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-05-03T18:46:33.570+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.032
+2026-05-03T18:46:33.570+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-05-03T18:46:33.570+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-05-03T18:46:33.575+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-05-03T18:46:33.584+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-05-03T18:46:33.584+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: vertex-edge convex cells + nearest-neighbor + macro 2-opt + pattern-DP + SE(2) guide + CBF+MPC transfer + 6-DOF validation'
+2026-05-03T18:47:49.868+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=76.297
+2026-05-03T19:29:08.842+08:00 INFO [run_start] label=''
+2026-05-03T19:29:08.842+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-05-03T19:29:08.842+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.000
+2026-05-03T19:29:08.842+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-05-03T19:29:08.862+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-05-03T19:29:08.862+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-05-03T19:29:08.862+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-05-03T19:29:08.862+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-05-03T19:29:08.869+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-05-03T19:29:08.869+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: vertex-edge convex cells + nearest-neighbor + macro 2-opt + pattern-DP + SE(2) guide + CBF+MPC transfer + 6-DOF validation'
+2026-05-03T19:30:31.965+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=83.093

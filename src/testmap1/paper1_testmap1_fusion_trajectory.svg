@@ -1,0 +1,71 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='960' viewBox='0 0 960 960'>
+<rect width='100%' height='100%' fill='white'/>
+<text x='480.0' y='32' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='#222'>paper1 fusion MVP | testmap1 | k=3, seed=0</text>
+<text x='480.0' y='58' text-anchor='middle' font-family='Arial, sans-serif' font-size='14' fill='#555'>Rectangular sensing window: l=2 m, b=1 m</text>
+<rect x='60' y='60' width='840' height='840' fill='none' stroke='#333' stroke-width='2'/>
+<line x1='60.00' y1='60' x2='60.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='900.00' x2='900' y2='900.00' stroke='#ececec' stroke-width='1'/>
+<text x='60.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>0</text>
+<text x='42' y='904.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>0</text>
+<line x1='144.00' y1='60' x2='144.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='816.00' x2='900' y2='816.00' stroke='#ececec' stroke-width='1'/>
+<text x='144.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>1</text>
+<text x='42' y='820.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>1</text>
+<line x1='228.00' y1='60' x2='228.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='732.00' x2='900' y2='732.00' stroke='#ececec' stroke-width='1'/>
+<text x='228.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>2</text>
+<text x='42' y='736.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>2</text>
+<line x1='312.00' y1='60' x2='312.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='648.00' x2='900' y2='648.00' stroke='#ececec' stroke-width='1'/>
+<text x='312.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>3</text>
+<text x='42' y='652.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>3</text>
+<line x1='396.00' y1='60' x2='396.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='564.00' x2='900' y2='564.00' stroke='#ececec' stroke-width='1'/>
+<text x='396.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>4</text>
+<text x='42' y='568.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>4</text>
+<line x1='480.00' y1='60' x2='480.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='480.00' x2='900' y2='480.00' stroke='#ececec' stroke-width='1'/>
+<text x='480.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>5</text>
+<text x='42' y='484.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>5</text>
+<line x1='564.00' y1='60' x2='564.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='396.00' x2='900' y2='396.00' stroke='#ececec' stroke-width='1'/>
+<text x='564.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>6</text>
+<text x='42' y='400.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>6</text>
+<line x1='648.00' y1='60' x2='648.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='312.00' x2='900' y2='312.00' stroke='#ececec' stroke-width='1'/>
+<text x='648.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>7</text>
+<text x='42' y='316.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>7</text>
+<line x1='732.00' y1='60' x2='732.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='228.00' x2='900' y2='228.00' stroke='#ececec' stroke-width='1'/>
+<text x='732.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>8</text>
+<text x='42' y='232.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>8</text>
+<line x1='816.00' y1='60' x2='816.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='144.00' x2='900' y2='144.00' stroke='#ececec' stroke-width='1'/>
+<text x='816.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>9</text>
+<text x='42' y='148.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>9</text>
+<line x1='900.00' y1='60' x2='900.00' y2='900' stroke='#ececec' stroke-width='1'/>
+<line x1='60' y1='60.00' x2='900' y2='60.00' stroke='#ececec' stroke-width='1'/>
+<text x='900.00' y='922' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#666'>10</text>
+<text x='42' y='64.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#666'>10</text>
+<rect x='102.00' y='564.00' width='126.00' height='252.00' fill='#9aa0a6' fill-opacity='0.65' stroke='none'/>
+<polygon points='60.00,900.00 102.00,900.00 102.00,60.00 60.00,60.00' fill='#2ca02c' fill-opacity='0.16' stroke='#111' stroke-width='1.2'/>
+<polygon points='102.00,900.00 900.00,900.00 900.00,816.00 102.00,816.00' fill='#ff7f0e' fill-opacity='0.16' stroke='#111' stroke-width='1.2'/>
+<polygon points='228.00,816.00 900.00,816.00 900.00,564.00 228.00,564.00' fill='#ff7f0e' fill-opacity='0.16' stroke='#111' stroke-width='1.2'/>
+<polygon points='102.00,564.00 900.00,564.00 900.00,60.00 102.00,60.00' fill='#1f77b4' fill-opacity='0.16' stroke='#111' stroke-width='1.2'/>
+<polyline points='859.17,480.00 859.17,396.00 859.17,312.00 859.17,228.00 859.17,144.00 778.67,144.00 778.67,228.00 778.67,312.00 778.67,396.00 778.67,480.00 699.33,480.00 699.33,396.00 699.33,312.00 699.33,228.00 699.33,144.00 620.00,144.00 620.00,228.00 620.00,312.00 620.00,396.00 620.00,480.00 540.67,480.00 540.67,396.00 540.67,312.00 540.67,228.00 540.67,144.00 461.33,144.00 461.33,228.00 461.33,312.00 461.33,396.00 461.33,480.00 382.00,480.00 382.00,396.00 382.00,312.00 382.00,228.00 382.00,144.00 302.67,144.00 302.67,228.00 302.67,312.00 302.67,396.00 302.67,480.00 223.33,480.00 223.33,396.00 223.33,312.00 223.33,228.00 223.33,144.00 142.83,144.00 142.83,228.00 142.83,312.00 142.83,396.00 142.83,480.00' fill='none' stroke='#1f77b4' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='859.17' cy='480.00' r='6.5' fill='#1f77b4' stroke='#111' stroke-width='1.2'/>
+<rect x='137.33' y='474.50' width='11' height='11' fill='#1f77b4' stroke='#111' stroke-width='1.2'/>
+<rect x='740' y='74' width='18' height='18' rx='3' fill='#1f77b4'/>
+<text x='766' y='88' font-family='Arial, sans-serif' font-size='14' fill='#222'>USV0</text>
+<polyline points='142.83,858.00 223.33,858.00 302.67,858.00 382.00,858.00 461.33,858.00 540.67,858.00 620.00,858.00 699.33,858.00 778.67,858.00 859.17,858.00 859.17,816.00 859.17,806.67 859.17,797.33 859.16,796.16 859.15,795.00 859.13,793.83 859.10,792.67 858.84,783.33 858.58,774.00 858.32,764.67 858.06,755.33 858.04,754.17 858.02,753.00 858.00,751.84 858.00,750.67 858.00,741.33 858.00,732.00 858.00,648.00 774.00,648.00 774.00,732.00 690.00,732.00 690.00,648.00 606.00,648.00 606.00,732.00 522.00,732.00 522.00,648.00 438.00,648.00 438.00,732.00 354.00,732.00 354.00,648.00 270.00,648.00 270.00,732.00' fill='none' stroke='#ff7f0e' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='142.83' cy='858.00' r='6.5' fill='#ff7f0e' stroke='#111' stroke-width='1.2'/>
+<rect x='264.50' y='726.50' width='11' height='11' fill='#ff7f0e' stroke='#111' stroke-width='1.2'/>
+<rect x='740' y='98' width='18' height='18' rx='3' fill='#ff7f0e'/>
+<text x='766' y='112' font-family='Arial, sans-serif' font-size='14' fill='#222'>USV1</text>
+<polyline points='81.00,816.00 81.00,732.00 81.00,648.00 81.00,564.00 81.00,480.00 81.00,396.00 81.00,312.00 81.00,228.00 81.00,144.00' fill='none' stroke='#2ca02c' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='81.00' cy='816.00' r='6.5' fill='#2ca02c' stroke='#111' stroke-width='1.2'/>
+<rect x='75.50' y='138.50' width='11' height='11' fill='#2ca02c' stroke='#111' stroke-width='1.2'/>
+<rect x='740' y='122' width='18' height='18' rx='3' fill='#2ca02c'/>
+<text x='766' y='136' font-family='Arial, sans-serif' font-size='14' fill='#222'>USV2</text>
+<text x='60' y='948' font-family='Arial, sans-serif' font-size='12' fill='#666'>start: circle | end: square | obstacles: gray | convex cells: translucent partition colors</text>
+</svg>

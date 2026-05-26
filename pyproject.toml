@@ -1,0 +1,21 @@
+[project]
+name = "article-batch-runner"
+version = "0.1.0"
+description = "Run multiple article scripts in batch via command-line arguments."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Your Name", email = "you@example.com" }
+]
+dependencies = [
+  "numpy>=1.23",
+  "cvxpy>=1.4",
+  "osqp>=0.6",
+]
+
+[project.optional-dependencies]
+dev = []
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

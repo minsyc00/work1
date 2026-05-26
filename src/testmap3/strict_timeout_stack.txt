@@ -1,0 +1,13 @@
+Timeout (0:03:00)!
+Thread 0x000083b4 (most recent call first):
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 2227 in _point_in_polygon
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 690 in point_blocked
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 191 in build_obstacle_query_cache
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 336 in _maybe_query_cache
+  File "D:\code\work1\src\paper1\obstacle_avoidance.py", line 797 in build_transfer_candidates
+  File "D:\code\work1\src\paper1\paper2_ordering.py", line 218 in _transfer_length
+  File "D:\code\work1\src\paper1\paper2_ordering.py", line 156 in _macro_order_cost
+  File "D:\code\work1\src\paper1\paper2_ordering.py", line 90 in improve_order_two_opt_macro
+  File "D:\code\work1\src\paper1\paper2_mvp_planner.py", line 321 in optimize_partition_paths_mvp
+  File "D:\code\work1\src\paper1\metrics.py", line 243 in run_and_measure_one_case
+  File "<stdin>", line 30 in <module>

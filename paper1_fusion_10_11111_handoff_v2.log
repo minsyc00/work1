@@ -1,0 +1,12 @@
+2026-05-08T17:38:46.853+08:00 INFO [run_start] label=''
+2026-05-08T17:38:46.853+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=30 region=10.0m'
+2026-05-08T17:38:46.855+08:00 INFO [info] Loaded map from JSON: D:\code\work1\src\11111\map_L10_n3_1-1.5_seed0.json
+2026-05-08T17:38:46.855+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.000
+2026-05-08T17:38:46.855+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-05-08T17:38:46.867+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-05-08T17:38:46.867+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-05-08T17:38:46.872+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-05-08T17:38:46.872+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-05-08T17:38:46.878+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-05-08T17:38:46.878+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: vertex-edge convex cells + nearest-neighbor + macro 2-opt + pattern-DP + SE(2) guide + CBF+MPC transfer + 6-DOF validation'
+2026-05-08T17:43:02.413+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=255.531

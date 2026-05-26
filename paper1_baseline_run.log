@@ -1,0 +1,26 @@
+2026-04-18T16:02:24.280+08:00 INFO [run_start] label=''
+2026-04-18T16:02:24.283+08:00 INFO [phase_start phase=MAP_GEN] detail='baseline obstacles=6 region=60.0m'
+2026-04-18T16:02:24.380+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.094
+2026-04-18T16:02:24.380+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='baseline r=1.0 k=3'
+2026-04-18T16:02:24.384+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.015
+2026-04-18T16:02:24.384+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='baseline adjacency + Eq.(3) node weight'
+2026-04-18T16:02:24.385+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T16:02:24.385+08:00 INFO [phase_start phase=PARTITION] detail='baseline Algorithm 1 + Algorithm 2'
+2026-04-18T16:02:24.399+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-04-18T16:02:51.264+08:00 INFO [run_start] label=''
+2026-04-18T16:02:51.265+08:00 INFO [phase_start phase=MAP_GEN] detail='baseline obstacles=6 region=60.0m'
+2026-04-18T16:02:51.297+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.031
+2026-04-18T16:02:51.297+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='baseline r=1.0 k=3'
+2026-04-18T16:02:51.299+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.000
+2026-04-18T16:02:51.299+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='baseline adjacency + Eq.(3) node weight'
+2026-04-18T16:02:51.300+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T16:02:51.300+08:00 INFO [phase_start phase=PARTITION] detail='baseline Algorithm 1 + Algorithm 2'
+2026-04-18T16:02:51.310+08:00 INFO [info] Baseline partition plot skipped: No module named 'matplotlib'
+2026-04-18T16:02:51.310+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-04-18T16:02:51.310+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='baseline paper1_alg3_faithful'
+2026-04-18T16:02:52.889+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=1.578
+2026-04-18T16:02:52.889+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_baseline_smoke'
+2026-04-18T16:02:52.891+08:00 INFO [info] matplotlib not available; skipping baseline plots.
+2026-04-18T16:02:52.891+08:00 INFO [phase_end phase=PLOT] duration_s=0.000
+2026-04-18T16:02:52.891+08:00 INFO [phase_start phase=DONE] detail='paper1 baseline complete'
+2026-04-18T16:02:52.891+08:00 INFO [phase_end phase=DONE] duration_s=0.000

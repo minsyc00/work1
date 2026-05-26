@@ -1,0 +1,111 @@
+{
+  "config": {
+    "mode": "paper1_baseline",
+    "evaluation_mode": "planned_path_length_plus_turn_angle",
+    "region_size": 10.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "traj_mode": "paper1_alg3_faithful",
+    "usv_tracking": false,
+    "mpc_tracking": false,
+    "dubins": false,
+    "dubins_rmin": null,
+    "fig5_batch": false,
+    "num_obstacles_override": 4,
+    "obstacle_min_size_override": 2.0,
+    "obstacle_max_size_override": 3.0,
+    "boundary_snap_step": null,
+    "stc_grid_phase": null,
+    "stc_grid_step_factor": 2.0
+  },
+  "cases": [
+    2
+  ],
+  "seed": 0,
+  "timestamp": 1776609709.4974785,
+  "log_file": "D:\\code\\work1\\paper1_baseline_10_fewobs_rerun_1505_check.log",
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": true,
+  "runs": [
+    {
+      "case_id": 2,
+      "k": 3,
+      "seed": 0,
+      "region_size": 10.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "coverage_model": "paper1_square_fov_rxr",
+      "evaluation_mode": "planned_path_length_plus_turn_angle",
+      "use_dubins": false,
+      "dubins_rmin": null,
+      "planning_runtime_s": 0.9222291000005498,
+      "planned_completion_time_s": 42.84955592153876,
+      "planned_avg_completion_time_s": 27.994099050085698,
+      "planned_total_turns": 14,
+      "planned_avg_turns": 4.666666666666667,
+      "completion_time_s": 42.84955592153876,
+      "avg_completion_time_s": 27.994099050085698,
+      "total_turns": 14,
+      "avg_turns": 4.666666666666667,
+      "all_tracking_reached_goal": null,
+      "load_balance": {
+        "weights": [
+          127.75632889653858,
+          121.5455867619805,
+          110.99499662480585
+        ],
+        "mean": 120.0989707611083,
+        "std": 6.9188191801463645,
+        "max": 127.75632889653858,
+        "min": 110.99499662480585,
+        "imbalance_ratio_max_over_min": 1.1510098002740674
+      },
+      "uav_metrics": [
+        {
+          "sid": 0,
+          "path_length_m": 8.0,
+          "turn_count": 4,
+          "turn_angle_total_rad": 6.283185307179586,
+          "completion_time_s": 20.566370614359172,
+          "tracked_completion_time_s": null,
+          "tracked_reached_goal": null,
+          "terminal_position_error_m": null,
+          "terminal_heading_error_rad": null
+        },
+        {
+          "sid": 1,
+          "path_length_m": 24.0,
+          "turn_count": 6,
+          "turn_angle_total_rad": 9.42477796076938,
+          "completion_time_s": 42.84955592153876,
+          "tracked_completion_time_s": null,
+          "tracked_reached_goal": null,
+          "terminal_position_error_m": null,
+          "terminal_heading_error_rad": null
+        },
+        {
+          "sid": 2,
+          "path_length_m": 8.0,
+          "turn_count": 4,
+          "turn_angle_total_rad": 6.283185307179586,
+          "completion_time_s": 20.566370614359172,
+          "tracked_completion_time_s": null,
+          "tracked_reached_goal": null,
+          "terminal_position_error_m": null,
+          "terminal_heading_error_rad": null
+        }
+      ],
+      "tracking_results": null,
+      "artifacts": {
+        "map_json_path": "D:\\code\\work1\\src\\paper1_baseline_plots_10_fewobs_rerun_1505_check\\paper1_baseline_map_case2_n4_2-3_case2_k3_seed0.json",
+        "partition_plot_path": "D:\\code\\work1\\src\\paper1_baseline_plots_10_fewobs_rerun_1505_check\\paper1_baseline_partition_case2_n4_2-3_case2_k3_seed0.png",
+        "trajectory_plot_path": "D:\\code\\work1\\src\\paper1_baseline_plots_10_fewobs_rerun_1505_check\\paper1_baseline_case2_n4_2-3_paper1_alg3_faithful_k3_seed0.png",
+        "markers_plot_path": "D:\\code\\work1\\src\\paper1_baseline_plots_10_fewobs_rerun_1505_check\\paper1_baseline_case2_n4_2-3_paper1_alg3_faithful_k3_seed0_markers.png"
+      }
+    }
+  ],
+  "total_runtime_s": 2.8578146999998353
+}

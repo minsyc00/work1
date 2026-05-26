@@ -1,0 +1,92 @@
+{
+  "config": {
+    "region_size": 10.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "num_obstacles_override": 4,
+    "obstacle_min_size_override": 2.0,
+    "obstacle_max_size_override": 3.0,
+    "swath_b": null,
+    "overlap_gamma": 0.0,
+    "omega_alpha_v": null,
+    "omega_alpha_w": null,
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "omega_use_6dof": false,
+    "dubins": false,
+    "dubins_rmin": null,
+    "mpc_tracking": false
+  },
+  "cases": [
+    2
+  ],
+  "seed": 1,
+  "disturbance_std": 0.0,
+  "timestamp": 1775393010.1699388,
+  "log_file": "paper1_run.log",
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": false,
+  "runs": [
+    {
+      "case_id": 2,
+      "k": 3,
+      "seed": 1,
+      "region_size": 10.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "traj_pipeline_version": "paper1_alg3_stc_endpoint_tree_v1",
+      "omega_use_6dof": false,
+      "use_dubins": false,
+      "dubins_rmin": null,
+      "use_mpc_tracking": false,
+      "boundary_snap_step": 0.5,
+      "planning_runtime_s": 0.8337007999980415,
+      "tracking_runtime_s": 0.7249854000001505,
+      "completion_time_s": 49.95,
+      "avg_completion_time_s": 44.63333333333333,
+      "turn_counts_ref": [
+        15,
+        18,
+        10
+      ],
+      "total_turns_ref": 43,
+      "avg_turns_ref": 14.333333333333334,
+      "load_balance": {
+        "weights": [
+          109.83185307179586,
+          91.26548245743669,
+          91.26548245743669
+        ],
+        "mean": 97.45427266222309,
+        "std": 8.752271042290678,
+        "max": 109.83185307179586,
+        "min": 91.26548245743669,
+        "imbalance_ratio_max_over_min": 1.2034325586677082
+      },
+      "tracking_results": [
+        {
+          "sid": 0,
+          "completion_time_s": 49.95,
+          "turn_count_ref": 15
+        },
+        {
+          "sid": 1,
+          "completion_time_s": 49.95,
+          "turn_count_ref": 18
+        },
+        {
+          "sid": 2,
+          "completion_time_s": 34.0,
+          "turn_count_ref": 10
+        }
+      ],
+      "map_json_path": "D:\\code\\work1\\src\\paper1_plots_10_snapped\\paper1_map_case2_n4_2-3_case2_k3_seed1.json",
+      "partition_plot_path": "D:\\code\\work1\\src\\paper1_plots_10_snapped\\paper1_partition_case2_n4_2-3_case2_k3_seed1.png",
+      "markers_plot_path": "D:\\code\\work1\\src\\paper1_plots_10_snapped\\paper1_case2_n4_2-3_k3_seed1_markers.png"
+    }
+  ],
+  "total_runtime_s": 4.093649099999311
+}

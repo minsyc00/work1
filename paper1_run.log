@@ -1,0 +1,192 @@
+2026-04-18T14:28:37.949+08:00 INFO [run_start] label=''
+2026-04-18T14:28:37.950+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-04-18T14:28:37.983+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.031
+2026-04-18T14:28:37.983+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T14:28:37.998+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-04-18T14:28:37.998+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T14:28:37.998+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T14:28:37.999+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T14:28:38.004+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-04-18T14:28:38.005+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T14:28:38.046+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=0.046
+2026-04-18T14:28:38.047+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T14:28:40.788+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.750
+2026-04-18T14:28:40.788+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T14:28:42.562+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=1.766
+2026-04-18T14:28:42.562+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T14:28:45.897+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=3.344
+2026-04-18T14:28:45.897+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_10_fewobs'
+2026-04-18T14:28:47.930+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:28:47.931+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_partition_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:28:47.933+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0_markers.png
+2026-04-18T14:28:47.936+08:00 INFO [phase_end phase=PLOT] duration_s=2.031
+2026-04-18T14:28:47.936+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T14:28:47.937+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T14:34:29.042+08:00 INFO [run_start] label=''
+2026-04-18T14:34:29.044+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-04-18T14:34:29.097+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.047
+2026-04-18T14:34:29.097+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T14:34:29.115+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-04-18T14:34:29.115+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T14:34:29.116+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.016
+2026-04-18T14:34:29.116+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T14:34:29.124+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-04-18T14:34:29.124+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T14:34:29.173+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=0.046
+2026-04-18T14:34:29.173+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T14:34:31.371+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.204
+2026-04-18T14:34:31.371+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T14:34:33.700+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.328
+2026-04-18T14:34:33.700+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T14:34:36.781+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=3.078
+2026-04-18T14:34:36.781+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_10_fewobs'
+2026-04-18T14:34:38.264+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:34:38.265+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_partition_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:34:38.265+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0_markers.png
+2026-04-18T14:34:38.266+08:00 INFO [phase_end phase=PLOT] duration_s=1.484
+2026-04-18T14:34:38.266+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T14:34:38.266+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T14:38:47.293+08:00 INFO [run_start] label=''
+2026-04-18T14:38:47.294+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-04-18T14:38:47.339+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.047
+2026-04-18T14:38:47.339+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T14:38:47.355+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-04-18T14:38:47.355+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T14:38:47.355+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T14:38:47.355+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T14:38:47.360+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-04-18T14:38:47.360+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T14:38:47.827+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=0.469
+2026-04-18T14:38:47.827+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T14:38:49.806+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=1.984
+2026-04-18T14:38:49.806+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T14:38:51.890+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.078
+2026-04-18T14:38:51.891+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T14:38:53.889+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.000
+2026-04-18T14:38:53.889+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_10_fewobs'
+2026-04-18T14:38:55.504+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:38:55.505+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_partition_case2_n4_2-3_k3_seed0.png
+2026-04-18T14:38:55.506+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0_markers.png
+2026-04-18T14:38:55.507+08:00 INFO [phase_end phase=PLOT] duration_s=1.625
+2026-04-18T14:38:55.507+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T14:38:55.508+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T14:44:45.439+08:00 INFO [run_start] label=''
+2026-04-18T14:44:45.440+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=10 region=50.0m'
+2026-04-18T14:44:45.468+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.031
+2026-04-18T14:44:45.468+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T14:44:45.564+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.094
+2026-04-18T14:44:45.564+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T14:44:45.565+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T14:44:45.565+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T14:44:45.574+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-04-18T14:44:45.574+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T14:45:19.489+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=33.906
+2026-04-18T14:45:19.490+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T14:45:49.248+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=29.766
+2026-04-18T14:45:49.248+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T14:46:13.488+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=24.234
+2026-04-18T14:46:13.488+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T14:46:43.664+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=30.187
+2026-04-18T14:46:43.664+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_50_fewobs'
+2026-04-18T14:46:45.293+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_case1_n10_3-8_k3_seed0.png
+2026-04-18T14:46:45.294+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_partition_case1_n10_3-8_k3_seed0.png
+2026-04-18T14:46:45.295+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_case1_n10_3-8_k3_seed0_markers.png
+2026-04-18T14:46:45.296+08:00 INFO [phase_end phase=PLOT] duration_s=1.625
+2026-04-18T14:46:45.296+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T14:46:45.297+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T15:04:15.614+08:00 INFO [run_start] label=''
+2026-04-18T15:04:15.616+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=10 region=50.0m'
+2026-04-18T15:04:15.647+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.031
+2026-04-18T15:04:15.647+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T15:04:15.747+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.094
+2026-04-18T15:04:15.747+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T15:04:15.748+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T15:04:15.749+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T15:04:15.758+08:00 INFO [phase_end phase=PARTITION] duration_s=0.015
+2026-04-18T15:04:15.758+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T15:04:17.863+08:00 INFO [run_start] label=''
+2026-04-18T15:04:17.864+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-04-18T15:04:17.898+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.047
+2026-04-18T15:04:17.898+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T15:04:17.918+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.015
+2026-04-18T15:04:17.918+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T15:04:17.919+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T15:04:17.919+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T15:04:17.925+08:00 INFO [phase_end phase=PARTITION] duration_s=0.000
+2026-04-18T15:04:17.925+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T15:04:18.443+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=0.516
+2026-04-18T15:04:18.443+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T15:04:21.667+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=3.234
+2026-04-18T15:04:21.667+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T15:04:24.373+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.704
+2026-04-18T15:04:24.373+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T15:04:27.337+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=2.968
+2026-04-18T15:04:27.337+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_10_fewobs'
+2026-04-18T15:04:29.398+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0.png
+2026-04-18T15:04:29.398+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_partition_case2_n4_2-3_k3_seed0.png
+2026-04-18T15:04:29.399+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_10_fewobs\paper1_case2_n4_2-3_k3_seed0_markers.png
+2026-04-18T15:04:29.401+08:00 INFO [phase_end phase=PLOT] duration_s=2.063
+2026-04-18T15:04:29.401+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T15:04:29.401+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T15:04:55.502+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=39.735
+2026-04-18T15:04:55.502+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T15:05:23.188+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=27.687
+2026-04-18T15:05:23.188+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T15:05:47.897+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=24.719
+2026-04-18T15:05:47.897+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T15:06:19.317+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=31.406
+2026-04-18T15:06:19.317+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_50_fewobs'
+2026-04-18T15:06:21.178+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:06:21.179+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_partition_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:06:21.179+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_50_fewobs\paper1_case1_n10_3-8_k3_seed0_markers.png
+2026-04-18T15:06:21.181+08:00 INFO [phase_end phase=PLOT] duration_s=1.875
+2026-04-18T15:06:21.181+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T15:06:21.182+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T15:16:49.127+08:00 INFO [run_start] label=''
+2026-04-18T15:16:49.128+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=10 region=50.0m'
+2026-04-18T15:16:49.165+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.046
+2026-04-18T15:16:49.165+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T15:16:49.335+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.172
+2026-04-18T15:16:49.335+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T15:16:49.339+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T15:16:49.339+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T15:16:49.353+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-04-18T15:16:49.353+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T15:17:09.746+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=20.391
+2026-04-18T15:17:09.746+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T15:17:22.418+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=12.671
+2026-04-18T15:17:22.418+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T15:17:33.192+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=10.766
+2026-04-18T15:17:33.192+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T15:17:47.596+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=14.406
+2026-04-18T15:17:47.596+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_50_fewobs_rect_1x2'
+2026-04-18T15:17:49.789+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_rect_1x2\paper1_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:17:49.790+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_rect_1x2\paper1_partition_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:17:49.792+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_rect_1x2\paper1_case1_n10_3-8_k3_seed0_markers.png
+2026-04-18T15:17:49.794+08:00 INFO [phase_end phase=PLOT] duration_s=2.203
+2026-04-18T15:17:49.794+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T15:17:49.794+08:00 INFO [phase_end phase=DONE] duration_s=0.000
+2026-04-18T15:17:49.799+08:00 INFO [run_start] label=''
+2026-04-18T15:17:49.799+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=10 region=50.0m'
+2026-04-18T15:17:49.800+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.000
+2026-04-18T15:17:49.800+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-18T15:17:49.928+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.141
+2026-04-18T15:17:49.928+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-18T15:17:49.931+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T15:17:49.931+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-18T15:17:49.945+08:00 INFO [phase_end phase=PARTITION] duration_s=0.016
+2026-04-18T15:17:49.945+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP: convex-cell candidate patterns + NN order + greedy mode stitching'
+2026-04-18T15:18:28.697+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=38.750
+2026-04-18T15:18:28.697+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-18T15:18:59.435+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=30.734
+2026-04-18T15:18:59.435+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-18T15:19:27.819+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=28.391
+2026-04-18T15:19:27.819+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-18T15:20:05.016+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=37.187
+2026-04-18T15:20:05.016+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_plots_50_fewobs_square_1x1'
+2026-04-18T15:20:06.264+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_square_1x1\paper1_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:20:06.265+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_square_1x1\paper1_partition_case1_n10_3-8_k3_seed0.png
+2026-04-18T15:20:06.265+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_plots_50_fewobs_square_1x1\paper1_case1_n10_3-8_k3_seed0_markers.png
+2026-04-18T15:20:06.268+08:00 INFO [phase_end phase=PLOT] duration_s=1.250
+2026-04-18T15:20:06.268+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-18T15:20:06.268+08:00 INFO [phase_end phase=DONE] duration_s=0.000

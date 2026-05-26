@@ -1,0 +1,114 @@
+{
+  "config": {
+    "region_size": 50.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "num_obstacles_override": 10,
+    "obstacle_min_size_override": 3.0,
+    "obstacle_max_size_override": 8.0,
+    "swath_b": null,
+    "overlap_gamma": 0.0,
+    "omega_alpha_v": null,
+    "omega_alpha_w": null,
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "omega_use_6dof": false,
+    "dubins": false,
+    "dubins_rmin": null,
+    "mpc_tracking": false,
+    "stc_grid_phase": null,
+    "stc_grid_step_factor": null,
+    "fusion_mvp": true,
+    "survey_b": 1.0,
+    "survey_l": 2.0,
+    "turn_radius_min": 0.4,
+    "obstacle_inflation": 0.5,
+    "astar_grid_resolution": 1.0,
+    "obstacle_avoidance": true,
+    "order_init": "nearest_neighbor"
+  },
+  "cases": [
+    1
+  ],
+  "seed": 0,
+  "disturbance_std": 0.0,
+  "timestamp": 1776961929.832063,
+  "log_file": null,
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": true,
+  "runs": [
+    {
+      "case_id": 1,
+      "k": 3,
+      "seed": 0,
+      "region_size": 50.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "traj_pipeline_version": "paper2_mvp_v3_intracell_dubins",
+      "fusion_active": true,
+      "fusion_planner_mode": "paper2_mvp",
+      "omega_use_6dof": false,
+      "use_dubins": false,
+      "dubins_rmin": null,
+      "use_mpc_tracking": false,
+      "boundary_snap_step": null,
+      "planning_runtime_s": 1027.641102499998,
+      "tracking_runtime_s": 60.74291280000034,
+      "completion_time_s": 1291.9999999993727,
+      "avg_completion_time_s": 1164.049999999489,
+      "turn_counts_ref": [
+        10,
+        9,
+        22
+      ],
+      "total_turns_ref": 41,
+      "avg_turns_ref": 13.666666666666666,
+      "all_tracking_reached_goal": true,
+      "load_balance": {
+        "weights": [
+          1056.1804891020092,
+          997.7310153442515,
+          1022.6414654393011
+        ],
+        "mean": 1025.5176566285206,
+        "std": 23.948411254992944,
+        "max": 1056.1804891020092,
+        "min": 997.7310153442515,
+        "imbalance_ratio_max_over_min": 1.0585823963160959
+      },
+      "tracking_results": [
+        {
+          "sid": 0,
+          "completion_time_s": 1108.999999999539,
+          "reached_goal": true,
+          "turn_count_ref": 10,
+          "terminal_position_error_m": 0.48637192833244636,
+          "terminal_heading_error_rad": 0.01772753014206785
+        },
+        {
+          "sid": 1,
+          "completion_time_s": 1091.1499999995553,
+          "reached_goal": true,
+          "turn_count_ref": 9,
+          "terminal_position_error_m": 0.48267151853523477,
+          "terminal_heading_error_rad": 0.00040246394616394454
+        },
+        {
+          "sid": 2,
+          "completion_time_s": 1291.9999999993727,
+          "reached_goal": true,
+          "turn_count_ref": 22,
+          "terminal_position_error_m": 0.48222711165464655,
+          "terminal_heading_error_rad": 0.0009011412273274289
+        }
+      ],
+      "map_json_path": null,
+      "partition_plot_path": "D:\\code\\work1\\src\\MVP_simplify_50_b1_l2_nn_macro2opt_astar_bezier_r04_fixsmooth\\paper1_partition_case1_n10_3-8_k3_seed0.png",
+      "markers_plot_path": "D:\\code\\work1\\src\\MVP_simplify_50_b1_l2_nn_macro2opt_astar_bezier_r04_fixsmooth\\paper1_case1_n10_3-8_k3_seed0_markers.png"
+    }
+  ],
+  "total_runtime_s": 1089.7329011000038
+}

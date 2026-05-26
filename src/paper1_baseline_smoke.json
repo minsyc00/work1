@@ -1,0 +1,87 @@
+{
+  "config": {
+    "mode": "paper1_baseline",
+    "evaluation_mode": "planned_path_length_plus_turn_angle",
+    "region_size": 60.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "num_obstacles_override": 6,
+    "obstacle_min_size_override": 4.0,
+    "obstacle_max_size_override": 8.0,
+    "boundary_snap_step": null,
+    "stc_grid_phase": null,
+    "stc_grid_step_factor": 2.0
+  },
+  "cases": [
+    1
+  ],
+  "seed": 0,
+  "timestamp": 1776499371.2637136,
+  "log_file": "paper1_baseline_run.log",
+  "heartbeat_interval_s": 60.0,
+  "heartbeat_disabled": true,
+  "runs": [
+    {
+      "case_id": 1,
+      "k": 3,
+      "seed": 0,
+      "region_size": 60.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "coverage_model": "paper1_square_fov_rxr",
+      "evaluation_mode": "planned_path_length_plus_turn_angle",
+      "planning_runtime_s": 1.5985736999991786,
+      "completion_time_s": 3129.5042599185194,
+      "avg_completion_time_s": 2654.058868825507,
+      "total_turns": 1442,
+      "avg_turns": 480.6666666666667,
+      "load_balance": {
+        "weights": [
+          1628.9128157999912,
+          1597.8928540817146,
+          1549.174575263891
+        ],
+        "mean": 1591.9934150485324,
+        "std": 32.819194451092386,
+        "max": 1628.9128157999912,
+        "min": 1549.174575263891,
+        "imbalance_ratio_max_over_min": 1.0514714363437816
+      },
+      "uav_metrics": [
+        {
+          "sid": 0,
+          "path_length_m": 1188.0,
+          "turn_count": 618,
+          "turn_angle_total_rad": 970.7521299592597,
+          "completion_time_s": 3129.5042599185194
+        },
+        {
+          "sid": 1,
+          "path_length_m": 1196.0,
+          "turn_count": 464,
+          "turn_angle_total_rad": 728.8494956328377,
+          "completion_time_s": 2653.6989912656754
+        },
+        {
+          "sid": 2,
+          "path_length_m": 1048.0,
+          "turn_count": 360,
+          "turn_angle_total_rad": 565.4866776461631,
+          "completion_time_s": 2178.9733552923262
+        }
+      ],
+      "artifacts": {
+        "map_json_path": "D:\\code\\work1\\src\\paper1_baseline_smoke\\paper1_baseline_map_case1_n6_4-8_case1_k3_seed0.json",
+        "partition_plot_path": null,
+        "trajectory_plot_path": null,
+        "markers_plot_path": null
+      }
+    }
+  ],
+  "total_runtime_s": 1.6283688999992592
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+<rect width="100%" height="100%" fill="#f7fbff"/>
+<text x="360.0" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#12355b">testmap1: map_L10_n3_safe_seed0</text>
+<line x1="48.00" y1="48" x2="48.00" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="672.00" x2="672" y2="672.00" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="48.00" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">0</text>
+<text x="30" y="676.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">0</text>
+<line x1="110.40" y1="48" x2="110.40" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="609.60" x2="672" y2="609.60" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="110.40" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">1</text>
+<text x="30" y="613.60" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">1</text>
+<line x1="172.80" y1="48" x2="172.80" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="547.20" x2="672" y2="547.20" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="172.80" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">2</text>
+<text x="30" y="551.20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">2</text>
+<line x1="235.20" y1="48" x2="235.20" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="484.80" x2="672" y2="484.80" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="235.20" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">3</text>
+<text x="30" y="488.80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">3</text>
+<line x1="297.60" y1="48" x2="297.60" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="422.40" x2="672" y2="422.40" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="297.60" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">4</text>
+<text x="30" y="426.40" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">4</text>
+<line x1="360.00" y1="48" x2="360.00" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="360.00" x2="672" y2="360.00" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="360.00" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">5</text>
+<text x="30" y="364.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">5</text>
+<line x1="422.40" y1="48" x2="422.40" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="297.60" x2="672" y2="297.60" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="422.40" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">6</text>
+<text x="30" y="301.60" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">6</text>
+<line x1="484.80" y1="48" x2="484.80" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="235.20" x2="672" y2="235.20" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="484.80" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">7</text>
+<text x="30" y="239.20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">7</text>
+<line x1="547.20" y1="48" x2="547.20" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="172.80" x2="672" y2="172.80" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="547.20" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">8</text>
+<text x="30" y="176.80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">8</text>
+<line x1="609.60" y1="48" x2="609.60" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="110.40" x2="672" y2="110.40" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="609.60" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">9</text>
+<text x="30" y="114.40" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">9</text>
+<line x1="672.00" y1="48" x2="672.00" y2="672" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="48" y1="48.00" x2="672" y2="48.00" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="672.00" y="694" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">10</text>
+<text x="30" y="52.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">10</text>
+<rect x="48.00" y="48.00" width="624.00" height="624.00" fill="none" stroke="#12355b" stroke-width="3"/>
+<rect x="79.20" y="422.40" width="93.60" height="187.20" fill="#d1495b" stroke="#7f1d1d" stroke-width="2"/>
+<text x="360.0" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">x (m)</text>
+<text x="18" y="360.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155" transform="rotate(-90 18 360.0)">y (m)</text>
+</svg>

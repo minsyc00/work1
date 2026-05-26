@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'>
+<rect width='100%' height='100%' fill='#fcfcfb'/>
+<text x='450.0' y='30' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='#12355b'>testmap2: 50x50 polygon-obstacle map</text>
+<text x='450.0' y='54' text-anchor='middle' font-family='Arial, sans-serif' font-size='14' fill='#4f6d7a'>lighter orthogonal polygon layout for fusion MVP experiments</text>
+<rect x='60' y='60' width='780' height='780' fill='white' stroke='#1f2933' stroke-width='2.2'/>
+<line x1='60.00' y1='60' x2='60.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='840.00' x2='840' y2='840.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='60.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>0</text>
+<text x='48' y='844.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>0</text>
+<line x1='138.00' y1='60' x2='138.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='762.00' x2='840' y2='762.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='138.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>5</text>
+<text x='48' y='766.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>5</text>
+<line x1='216.00' y1='60' x2='216.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='684.00' x2='840' y2='684.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='216.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>10</text>
+<text x='48' y='688.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>10</text>
+<line x1='294.00' y1='60' x2='294.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='606.00' x2='840' y2='606.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='294.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>15</text>
+<text x='48' y='610.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>15</text>
+<line x1='372.00' y1='60' x2='372.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='528.00' x2='840' y2='528.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='372.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>20</text>
+<text x='48' y='532.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>20</text>
+<line x1='450.00' y1='60' x2='450.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='450.00' x2='840' y2='450.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='450.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>25</text>
+<text x='48' y='454.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>25</text>
+<line x1='528.00' y1='60' x2='528.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='372.00' x2='840' y2='372.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='528.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>30</text>
+<text x='48' y='376.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>30</text>
+<line x1='606.00' y1='60' x2='606.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='294.00' x2='840' y2='294.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='606.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>35</text>
+<text x='48' y='298.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>35</text>
+<line x1='684.00' y1='60' x2='684.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='216.00' x2='840' y2='216.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='684.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>40</text>
+<text x='48' y='220.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>40</text>
+<line x1='762.00' y1='60' x2='762.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='138.00' x2='840' y2='138.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='762.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>45</text>
+<text x='48' y='142.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>45</text>
+<line x1='840.00' y1='60' x2='840.00' y2='840' stroke='#e8ecef' stroke-width='1'/>
+<line x1='60' y1='60.00' x2='840' y2='60.00' stroke='#e8ecef' stroke-width='1'/>
+<text x='840.00' y='864' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>50</text>
+<text x='48' y='64.00' text-anchor='end' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>50</text>
+<polygon points='247.20,715.20 372.00,715.20 372.00,652.80 309.60,652.80 309.60,528.00 247.20,528.00' fill='#d97706' fill-opacity='0.72' stroke='#102a43' stroke-width='2'/>
+<text x='309.60' y='632.00' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='white'>center_left_L</text>
+<polygon points='590.40,309.60 668.40,309.60 668.40,216.00 590.40,216.00' fill='#0f766e' fill-opacity='0.72' stroke='#102a43' stroke-width='2'/>
+<text x='629.40' y='262.80' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='white'>upper_right_block</text>
+<text x='60' y='884' font-family='Arial, sans-serif' font-size='12' fill='#52606d'>JSON path: map_L50_n3_poly_seed0.json</text>
+</svg>

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "region_size": 10.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "num_obstacles_override": 4,
+    "obstacle_min_size_override": 2.0,
+    "obstacle_max_size_override": 3.0,
+    "swath_b": null,
+    "overlap_gamma": 0.0,
+    "omega_alpha_v": null,
+    "omega_alpha_w": null,
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "omega_use_6dof": false,
+    "dubins": false,
+    "dubins_rmin": null,
+    "mpc_tracking": false
+  },
+  "cases": [
+    2
+  ],
+  "seed": 0,
+  "disturbance_std": 0.0,
+  "timestamp": 1775392175.847684,
+  "log_file": "paper1_run.log",
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": false,
+  "runs": [
+    {
+      "case_id": 2,
+      "k": 3,
+      "seed": 0,
+      "region_size": 10.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "traj_pipeline_version": "paper1_alg3_stc_endpoint_tree_v1",
+      "omega_use_6dof": false,
+      "use_dubins": false,
+      "dubins_rmin": null,
+      "use_mpc_tracking": false,
+      "planning_runtime_s": 0.8742859000012686,
+      "tracking_runtime_s": 0.6782862000000023,
+      "completion_time_s": 59.95,
+      "avg_completion_time_s": 40.63333333333333,
+      "turn_counts_ref": [
+        2,
+        30,
+        21
+      ],
+      "total_turns_ref": 53,
+      "avg_turns_ref": 17.666666666666668,
+      "load_balance": {
+        "weights": [
+          127.75632889653858,
+          121.5455867619805,
+          110.99499662480585
+        ],
+        "mean": 120.0989707611083,
+        "std": 6.9188191801463645,
+        "max": 127.75632889653858,
+        "min": 110.99499662480585,
+        "imbalance_ratio_max_over_min": 1.1510098002740674
+      },
+      "tracking_results": [
+        {
+          "sid": 0,
+          "completion_time_s": 12.0,
+          "turn_count_ref": 2
+        },
+        {
+          "sid": 1,
+          "completion_time_s": 59.95,
+          "turn_count_ref": 30
+        },
+        {
+          "sid": 2,
+          "completion_time_s": 49.95,
+          "turn_count_ref": 21
+        }
+      ],
+      "map_json_path": "D:\\code\\work1\\src\\paper1_plots_10_fewobs\\paper1_map_case2_n4_2-3_case2_k3_seed0.json",
+      "partition_plot_path": "D:\\code\\work1\\src\\paper1_plots_10_fewobs\\paper1_partition_case2_n4_2-3_case2_k3_seed0.png",
+      "markers_plot_path": "D:\\code\\work1\\src\\paper1_plots_10_fewobs\\paper1_case2_n4_2-3_k3_seed0_markers.png"
+    }
+  ],
+  "total_runtime_s": 4.05848259999766
+}

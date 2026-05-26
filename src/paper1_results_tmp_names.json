@@ -1,0 +1,94 @@
+{
+  "config": {
+    "region_size": 10.0,
+    "r": 2.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "num_obstacles_override": 4,
+    "obstacle_min_size_override": 2.0,
+    "obstacle_max_size_override": 6.0,
+    "swath_b": 4.0,
+    "overlap_gamma": 0.0,
+    "omega_alpha_v": null,
+    "omega_alpha_w": null,
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "omega_use_6dof": false,
+    "dubins": false,
+    "dubins_rmin": null,
+    "mpc_tracking": false,
+    "stc_grid_phase": null,
+    "stc_grid_step_factor": null
+  },
+  "cases": [
+    2
+  ],
+  "seed": 0,
+  "disturbance_std": 0.0,
+  "timestamp": 1776004220.2196736,
+  "log_file": null,
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": true,
+  "runs": [
+    {
+      "case_id": 2,
+      "k": 3,
+      "seed": 0,
+      "region_size": 10.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "traj_pipeline_version": "paper1_alg3_stc_endpoint_tree_v1",
+      "omega_use_6dof": false,
+      "use_dubins": false,
+      "dubins_rmin": null,
+      "use_mpc_tracking": false,
+      "boundary_snap_step": 2.0,
+      "planning_runtime_s": 0.0416758999999729,
+      "tracking_runtime_s": 0.00011380000069038942,
+      "completion_time_s": 0.0,
+      "avg_completion_time_s": 0.0,
+      "turn_counts_ref": [
+        0,
+        0,
+        0
+      ],
+      "total_turns_ref": 0,
+      "avg_turns_ref": 0.0,
+      "load_balance": {
+        "weights": [
+          6.0,
+          16.0,
+          10.0
+        ],
+        "mean": 10.666666666666666,
+        "std": 4.109609335312651,
+        "max": 16.0,
+        "min": 6.0,
+        "imbalance_ratio_max_over_min": 2.6666666666666665
+      },
+      "tracking_results": [
+        {
+          "sid": 0,
+          "completion_time_s": 0.0,
+          "turn_count_ref": 0
+        },
+        {
+          "sid": 1,
+          "completion_time_s": 0.0,
+          "turn_count_ref": 0
+        },
+        {
+          "sid": 2,
+          "completion_time_s": 0.0,
+          "turn_count_ref": 0
+        }
+      ],
+      "map_json_path": null,
+      "partition_plot_path": null,
+      "markers_plot_path": "D:\\code\\work1\\src\\paper1_map_snap2_runB_fixnames\\paper1_case2_n4_2-6_k3_seed0_markers.png"
+    }
+  ],
+  "total_runtime_s": 3.234295900001598
+}

@@ -1,0 +1,15 @@
+2026-04-18T22:55:43.304+08:00 INFO [run_start] label=''
+2026-04-18T22:55:43.306+08:00 INFO [phase_start phase=MAP_GEN] detail='baseline obstacles=10 region=50.0m'
+2026-04-18T22:55:43.334+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.016
+2026-04-18T22:55:43.334+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='baseline r=1.0 k=3'
+2026-04-18T22:55:43.336+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.015
+2026-04-18T22:55:43.337+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='baseline adjacency + Eq.(3) node weight'
+2026-04-18T22:55:43.338+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-18T22:55:43.338+08:00 INFO [phase_start phase=PARTITION] detail='baseline Algorithm 1 + Algorithm 2'
+2026-04-18T22:55:44.408+08:00 INFO [phase_end phase=PARTITION] duration_s=1.063
+2026-04-18T22:55:44.408+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='baseline paper1_alg3_faithful'
+2026-04-18T22:55:44.423+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=0.015
+2026-04-18T22:55:44.423+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_baseline_plots_50_compare_mpl'
+2026-04-18T22:55:47.226+08:00 INFO [phase_end phase=PLOT] duration_s=2.813
+2026-04-18T22:55:47.226+08:00 INFO [phase_start phase=DONE] detail='paper1 baseline complete'
+2026-04-18T22:55:47.227+08:00 INFO [phase_end phase=DONE] duration_s=0.000

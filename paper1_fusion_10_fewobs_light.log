@@ -1,0 +1,24 @@
+2026-04-26T21:49:36.138+08:00 INFO [run_start] label=''
+2026-04-26T21:49:36.139+08:00 INFO [phase_start phase=MAP_GEN] detail='obstacles=4 region=10.0m'
+2026-04-26T21:49:36.226+08:00 INFO [phase_end phase=MAP_GEN] duration_s=0.094
+2026-04-26T21:49:36.226+08:00 INFO [phase_start phase=II_A_DECOMPOSE] detail='r=1.0 k_uav=3'
+2026-04-26T21:49:36.252+08:00 INFO [phase_end phase=II_A_DECOMPOSE] duration_s=0.016
+2026-04-26T21:49:36.252+08:00 INFO [phase_start phase=GRAPH_BUILD] detail='adjacency + omega (fused usv_rect_obb)'
+2026-04-26T21:49:36.253+08:00 INFO [phase_end phase=GRAPH_BUILD] duration_s=0.000
+2026-04-26T21:49:36.253+08:00 INFO [phase_start phase=PARTITION] detail='Alg.1 init + Alg.2 balance'
+2026-04-26T21:49:36.261+08:00 INFO [phase_end phase=PARTITION] duration_s=0.015
+2026-04-26T21:49:36.261+08:00 INFO [phase_start phase=TRAJ_ALG3] detail='Paper2 MVP light: vertex-edge convex cells + nearest-neighbor + macro 2-opt + A* transfer avoidance'
+2026-04-26T21:50:21.448+08:00 INFO [phase_end phase=TRAJ_ALG3] duration_s=45.188
+2026-04-26T21:50:21.448+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=0 (k=3)'
+2026-04-26T21:50:22.588+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=1.140
+2026-04-26T21:50:22.589+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=1 (k=3)'
+2026-04-26T21:50:23.634+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=1.047
+2026-04-26T21:50:23.634+08:00 INFO [phase_start phase=TRACK_UAV] detail='6-DOF tracking sid=2 (k=3)'
+2026-04-26T21:50:24.748+08:00 INFO [phase_end phase=TRACK_UAV] duration_s=1.110
+2026-04-26T21:50:24.748+08:00 INFO [phase_start phase=PLOT] detail='D:\\code\\work1\\src\\paper1_fusion_plots_10_fewobs_light'
+2026-04-26T21:50:26.495+08:00 INFO [info] Fusion overview plot saved to: D:\code\work1\src\paper1_fusion_plots_10_fewobs_light\paper1_case2_n4_2-3_k3_seed0.png
+2026-04-26T21:50:26.496+08:00 INFO [info] Fusion partition plot saved to: D:\code\work1\src\paper1_fusion_plots_10_fewobs_light\paper1_partition_case2_n4_2-3_k3_seed0.png
+2026-04-26T21:50:26.497+08:00 INFO [info] Fusion markers plot saved to: D:\code\work1\src\paper1_fusion_plots_10_fewobs_light\paper1_case2_n4_2-3_k3_seed0_markers.png
+2026-04-26T21:50:26.499+08:00 INFO [phase_end phase=PLOT] duration_s=1.750
+2026-04-26T21:50:26.499+08:00 INFO [phase_start phase=DONE] detail='run_and_measure_one_case complete'
+2026-04-26T21:50:26.499+08:00 INFO [phase_end phase=DONE] duration_s=0.000

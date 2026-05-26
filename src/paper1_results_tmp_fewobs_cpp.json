@@ -1,0 +1,85 @@
+{
+  "config": {
+    "region_size": 100.0,
+    "r": 1.0,
+    "u_des": 1.0,
+    "yaw_rate_limit": 0.5,
+    "k_list": [
+      3
+    ],
+    "num_obstacles_override": 10,
+    "obstacle_min_size_override": 3.0,
+    "obstacle_max_size_override": 8.0,
+    "swath_b": null,
+    "overlap_gamma": 0.0,
+    "omega_alpha_v": null,
+    "omega_alpha_w": null,
+    "traj_mode": "paper1_alg3_faithful",
+    "fig5_batch": false,
+    "omega_use_6dof": false
+  },
+  "cases": [
+    1
+  ],
+  "seed": 0,
+  "disturbance_std": 0.0,
+  "timestamp": 1774884767.6640086,
+  "log_file": "paper1_run.log",
+  "heartbeat_interval_s": 10.0,
+  "heartbeat_disabled": false,
+  "runs": [
+    {
+      "case_id": 1,
+      "k": 3,
+      "seed": 0,
+      "region_size": 100.0,
+      "traj_mode": "paper1_alg3_faithful",
+      "traj_pipeline_version": "paper1_alg3_stc_endpoint_tree_v1",
+      "omega_use_6dof": false,
+      "planning_runtime_s": 0.968130100001872,
+      "tracking_runtime_s": 0.20740260000093258,
+      "completion_time_s": 20.0,
+      "avg_completion_time_s": 13.316666666666668,
+      "turn_counts_ref": [
+        0,
+        0,
+        0
+      ],
+      "total_turns_ref": 0,
+      "avg_turns_ref": 0.0,
+      "load_balance": {
+        "weights": [
+          4403.12293559014,
+          4396.12141871625,
+          4319.436701260489
+        ],
+        "mean": 4372.893685188959,
+        "std": 37.907713882361044,
+        "max": 4403.12293559014,
+        "min": 4319.436701260489,
+        "imbalance_ratio_max_over_min": 1.0193743397849144
+      },
+      "tracking_results": [
+        {
+          "sid": 0,
+          "completion_time_s": 20.0,
+          "turn_count_ref": 0
+        },
+        {
+          "sid": 1,
+          "completion_time_s": 7.95,
+          "turn_count_ref": 0
+        },
+        {
+          "sid": 2,
+          "completion_time_s": 12.0,
+          "turn_count_ref": 0
+        }
+      ],
+      "map_json_path": "D:\\code\\work1\\src\\paper1_plots_50_fewobs\\paper1_map_case1_n10_3-8_case1_k3_seed0.json",
+      "partition_plot_path": "D:\\code\\work1\\src\\paper1_plots_50_fewobs\\paper1_partition_case1_n10_3-8_case1_k3_seed0.png",
+      "markers_plot_path": "D:\\code\\work1\\src\\paper1_plots_50_fewobs\\paper1_case1_n10_3-8_k3_seed0_markers.png"
+    }
+  ],
+  "total_runtime_s": 3.833834000000934
+}
